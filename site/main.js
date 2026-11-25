@@ -115,6 +115,15 @@ window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', (e
 
 // Nav
 const nav = document.querySelector('.nav');
+const syncNavOffset = () => {
+  if (!nav) return;
+  const top = nav.getBoundingClientRect().top;
+  const gap = Math.max(16, Math.round(top + 8));
+  document.documentElement.style.setProperty('--nav-offset', Math.round(nav.offsetHeight + gap) + 'px');
+};
+syncNavOffset();
+window.addEventListener('resize', syncNavOffset, { passive: true });
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(syncNavOffset).catch(() => {});
 const links = [...document.querySelectorAll('.nav nav a')];
 const sections = links.map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
 const scrollBar = document.getElementById('scroll-bar');
