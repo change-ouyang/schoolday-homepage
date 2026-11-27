@@ -1,6 +1,6 @@
 # SchoolDay Homepage
 
-欧阳的个人主页：纯静态项目导航页，聚合展示并跳转到各自独立部署的项目与工具。在线访问：https://schoolday.cc.cd
+欧阳的个人主页：纯静态项目导航页，聚合展示并跳转到各自独立部署的项目与工具。在线访问：https://www.datelive.de5.net
 
 ## 功能与结构
 
@@ -10,13 +10,13 @@
 
 | 项目 | 地址 | 说明 / 访问 |
 | --- | --- | --- |
-| 3x-ui 节点面板 | https://3x-ui.schoolday.cc.cd/page/panel | 多协议入站、流量统计与多用户配额；需登录 |
-| Komari 服务器监控 | https://komari.schoolday.cc.cd | 多机在线率、负载、内存与流量实时看板；需登录 |
-| CPAMP 管理面板 | https://cpamp.schoolday.cc.cd | 自托管 CLIProxyAPI 面板：请求记录、用量成本、配额与健康度；需登录 |
-| New API 网关 | https://newapi.schoolday.cc.cd | 大模型 API 统一网关：多上游渠道、密钥与额度管理；需登录 |
-| CrowdSec 入侵防护 | https://crowdsec.schoolday.cc.cd | 基于社区威胁情报的入侵检测与 IP 封禁；需登录 |
-| Magpie 在线代理 | https://magpie.schoolday.cc.cd | 多模型聚合、Token 控制与用量管理；邮箱 OTP / Cloudflare 账号登录 |
-| 股票分析系统 | https://stock.schoolday.cc.cd | 全市场扫描、竞价监控、历史回测与实时自选信号；邮箱 OTP / Cloudflare 账号登录 |
+| 3x-ui 节点面板 | https://3x-ui.datelive.de5.net/page/panel | 多协议入站、流量统计与多用户配额；需登录 |
+| Komari 服务器监控 | https://komari.datelive.de5.net | 多机在线率、负载、内存与流量实时看板；需登录 |
+| CPAMP 管理面板 | https://cpamp.datelive.de5.net | 自托管 CLIProxyAPI 面板：请求记录、用量成本、配额与健康度；需登录 |
+| New API 网关 | https://newapi.datelive.de5.net | 大模型 API 统一网关：多上游渠道、密钥与额度管理；需登录 |
+| CrowdSec 入侵防护 | https://crowdsec.datelive.de5.net | 基于社区威胁情报的入侵检测与 IP 封禁；需登录 |
+| Magpie 在线代理 | https://magpie.datelive.de5.net | 多模型聚合、Token 控制与用量管理；邮箱 OTP / Cloudflare 账号登录 |
+| 股票分析系统 | https://stock.datelive.de5.net | 全市场扫描、竞价监控、历史回测与实时自选信号；邮箱 OTP / Cloudflare 账号登录 |
 
 ## 运行 / 部署
 
@@ -31,7 +31,7 @@ python -m http.server 8000
 部署（Cloudflare Pages）：
 1. 连接 GitHub 仓库
 2. 构建设置：框架预设 None、构建命令留空、构建输出目录 `/`
-3. 自定义域名：schoolday.cc.cd
+3. 自定义域名：www.datelive.de5.net
 
 ## 注意事项
 
