@@ -1,39 +1,40 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="dark">
+<html lang="zh-CN" data-theme="light" data-grid="on">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SchoolDay · 欧阳的主页</title>
-  <meta name="description" content="个人项目与工具集合平台 — WebGIS 开发、AI Agent、数据分析" />
+  <title>欧阳 · 工具控制台与工程主页</title>
+  <meta name="description" content="欧阳的个人工具控制台与工程主页：聚合 WebGIS 作品集、股票分析、多模型网关、节点监控与安全防护入口。" />
   <meta name="robots" content="index,follow" />
-  <meta name="color-scheme" content="dark light" />
-  <meta name="theme-color" content="#05060f" media="(prefers-color-scheme: dark)" />
-  <meta name="theme-color" content="#f5f7fc" media="(prefers-color-scheme: light)" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#F5F7FA" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0B0F17" media="(prefers-color-scheme: dark)" />
   <link rel="canonical" href="https://www.datelive.de5.net/" />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="SchoolDay" />
-  <meta property="og:title" content="SchoolDay · 欧阳的主页" />
-  <meta property="og:description" content="个人项目与工具集合平台 — WebGIS 开发、AI Agent、数据分析" />
+  <meta property="og:site_name" content="欧阳 · 工作台" />
+  <meta property="og:title" content="欧阳 · 工具控制台与工程主页" />
+  <meta property="og:description" content="WebGIS 工程、AI Agent 基础设施与自托管服务导航控制台。" />
   <meta property="og:url" content="https://www.datelive.de5.net/" />
   <meta property="og:locale" content="zh_CN" />
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="SchoolDay · 欧阳的主页" />
-  <meta name="twitter:description" content="个人项目与工具集合平台 — WebGIS 开发、AI Agent、数据分析" />
+  <meta name="twitter:title" content="欧阳 · 工具控制台与工程主页" />
+  <meta name="twitter:description" content="WebGIS 工程、AI Agent 基础设施与自托管服务导航控制台。" />
   <script>
-    // 在样式表生效前定好主题：既避免浅色偏好用户先看到深色首帧，
-    // 也避免 body 常驻的 background/color 过渡在加载时演一次深→浅渐变。
     (function () {
-      var theme = 'dark';
+      var theme = 'light';
+      var grid = 'on';
       try {
-        var saved = localStorage.getItem('schoolday-theme');
-        theme = (saved === 'light' || saved === 'dark')
-          ? saved
-          : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        var savedTheme = localStorage.getItem('schoolday-theme');
+        theme = (savedTheme === 'light' || savedTheme === 'dark')
+          ? savedTheme
+          : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        var savedGrid = localStorage.getItem('schoolday-grid');
+        if (savedGrid === 'off' || savedGrid === 'on') grid = savedGrid;
       } catch (_) {}
       document.documentElement.setAttribute('data-theme', theme);
+      document.documentElement.setAttribute('data-grid', grid);
       document.documentElement.classList.add('theme-init');
-      // 首帧画完就撤掉"禁止过渡"，之后用户手动切换才有过渡动画
       requestAnimationFrame(function () {
         requestAnimationFrame(function () {
           document.documentElement.classList.remove('theme-init');
@@ -41,591 +42,492 @@
       });
     })();
   </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <!-- 字体 CSS 非阻塞加载：网络慢或字体域名不可达时，不让它拖住首屏渲染 -->
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'" />
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" /></noscript>
-  <style>
-    :root, html[data-theme="dark"] {
-      --bg: #05060f;
-      --bg-2: #0a0e22;
-      --panel: rgba(255,255,255,0.04);
-      --border: rgba(140,170,255,0.14);
-      --text: #eaf0ff;
-      --muted: #8b98c4;
-      --brand: #6c8cff;
-      --brand-2: #3ff0d0;
-      --brand-3: #b06bff;
-      --glow: rgba(108,140,255,.2);
-      --card-bg: rgba(10,14,30,0.7);
-      --card-hover: rgba(15,20,40,0.85);
-      color-scheme: dark;
-    }
-    html[data-theme="light"] {
-      --bg: #f5f7fc;
-      --bg-2: #ebeef8;
-      --panel: rgba(255,255,255,0.6);
-      --border: rgba(108,140,255,0.12);
-      --text: #1a1f36;
-      --muted: #5f6d94;   /* 4.78:1 on --bg（卡片上 5.00:1）；原 #6b7aa1 只有 3.98:1 */
-      --brand: #3d5cf5;
-      --brand-2: #08a58c;
-      --brand-3: #7a45f0;
-      --glow: rgba(61,92,245,.12);
-      --card-bg: rgba(255,255,255,0.65);
-      --card-hover: rgba(255,255,255,0.9);
-      --header-bg: rgba(255,255,255,0.75);
-      color-scheme: light;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    /* 首帧禁用过渡：主题已在 head 里定好，不该再演一次深→浅渐变 */
-    html.theme-init body { transition: none; }
-    /* 键盘焦点环：两套主题都 >=4.8:1 */
-    a:focus-visible,
-    button:focus-visible {
-      outline: 2px solid var(--brand);
-      outline-offset: 3px;
-    }
-    html {
-      scroll-behavior: smooth;
-      overflow-x: hidden;
-      overflow-y: auto;
-    }
-    ::view-transition-old(root),
-    ::view-transition-new(root) {
-      animation-duration: 0.5s;
-    }
-    body {
-      margin: 0;
-      font-family: "Space Grotesk", -apple-system, "Segoe UI", "PingFang SC", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      min-height: 100dvh;
-      display: flex;
-      flex-direction: column;
-      position: relative;
-      overflow-x: hidden;
-      transition: background-color 0.3s ease, color 0.3s ease;
-    }
-    .bg {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      background: radial-gradient(circle at 50% 20%, var(--bg-2) 0%, var(--bg) 70%);
-    }
-    .grid-lines {
-      position: absolute;
-      inset: 0;
-      background-image:
-        linear-gradient(rgba(108,140,255,.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(108,140,255,.04) 1px, transparent 1px);
-      background-size: 80px 80px;
-      opacity: 0.6;
-    }
-    .noise {
-      position: absolute;
-      inset: 0;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' /%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
-      opacity: 0.3;
-    }
-    header {
-      position: relative;
-      z-index: 10;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 1.25rem 4%;
-      backdrop-filter: blur(16px);
-      background: rgba(5,6,15,.6);
-      border-bottom: 1px solid var(--border);
-      transition: background 0.3s ease;
-    }
-    html[data-theme="light"] header {
-      background: var(--header-bg);
-      backdrop-filter: blur(16px);
-    }
-    .brand {
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: var(--text);
-      text-decoration: none;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-    .brand-mark {
-      width: 8px;
-      height: 8px;
-      background: var(--brand);
-      border-radius: 50%;
-      box-shadow: 0 0 12px var(--brand);
-      animation: pulse 2s ease-in-out infinite;
-    }
-    @keyframes pulse {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.5; }
-    }
-    .theme-toggle {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      color: var(--text);
-      width: 44px;
-      height: 44px;
-      border-radius: 8px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: all 0.2s;
-    }
-    .theme-toggle:hover {
-      background: var(--card-hover);
-      transform: scale(1.05);
-    }
-    .icon-sun, .icon-moon {
-      width: 18px;
-      height: 18px;
-    }
-    html[data-theme="dark"] .icon-sun { display: block; }
-    html[data-theme="dark"] .icon-moon { display: none; }
-    html[data-theme="light"] .icon-sun { display: none; }
-    html[data-theme="light"] .icon-moon { display: block; }
-    main {
-      position: relative;
-      z-index: 1;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 2rem 4%;
-      max-width: 1400px;
-      margin: 0 auto;
-      width: 100%;
-    }
-    .hero {
-      text-align: center;
-      margin-bottom: 2.5rem;
-    }
-    h1 {
-      font-size: clamp(2.5rem, 6vw, 4rem);
-      font-weight: 700;
-      line-height: 1.1;
-      margin-bottom: 1rem;
-      background: linear-gradient(135deg, var(--brand), var(--brand-2));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-    .lead {
-      font-size: 1.125rem;
-      color: var(--muted);
-      max-width: 600px;
-      margin: 0 auto 2rem;
-      line-height: 1.6;
-    }
-    .grid {
-      display: grid;
-      /* auto-fit + 上限 420px：卡片数量变化时列数自适应。
-         原来桌面端写死 3 列 / 6 列，只剩一张卡时会排成 1/6 宽并贴着左边。 */
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 420px));
-      justify-content: center;
-      gap: 1.5rem;
-      width: 100%;
-    }
-    .card {
-      position: relative;
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 2rem;
-      text-decoration: none;
-      color: var(--text);
-      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-      backdrop-filter: blur(12px);
-      overflow: hidden;
-      cursor: pointer;
-    }
-    /* 卡片整体可点，但用 button 元素而不是 a[href]：按钮没有 href，
-       浏览器就不会在左下角弹出目标地址提示条。
-       代价（明确取舍）：失去中键 / Ctrl+点击新标签、右键"复制链接地址"。
-       ::after 撑满整张卡 = stretched button：标题本身仍是可聚焦控件，
-       h2 标题结构保留，读屏念到的名字也只有标题，不会把整段描述都念出来。 */
-    .card-action {
-      font: inherit;
-      color: inherit;
-      background: none;
-      border: 0;
-      padding: 0;
-      text-align: left;
-      cursor: pointer;
-    }
-    .card-action::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      border-radius: 16px;
-    }
-    .card-action:focus-visible { outline: none; }
-    /* 卡片自身 overflow:hidden，焦点环必须画在内侧才看得见 */
-    .card-action:focus-visible::after {
-      outline: 2px solid var(--brand);
-      outline-offset: -3px;
-    }
-    .card::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      border-radius: 16px;
-      padding: 1px;
-      background: linear-gradient(135deg, var(--brand), transparent);
-      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-      -webkit-mask-composite: xor;
-      mask-composite: exclude;
-      opacity: 0;
-      transition: opacity 0.3s;
-    }
-    .card:hover {
-      background: var(--card-hover);
-      transform: translateY(-4px);
-      box-shadow: 0 20px 60px rgba(108,140,255,0.15);
-    }
-    .card:hover::before {
-      opacity: 1;
-    }
-    /* 待开发卡片：只压暗装饰性图标，正文保持可读
-       （原来整卡 opacity:.6 把文字压到浅色 2.16:1 / 深色 3.15:1，且仍会 hover 抬起） */
-    .card.is-todo { cursor: default; }
-    .card.is-todo .card-icon { filter: grayscale(.65); opacity: .5; }
-    .card.is-todo:hover {
-      background: var(--card-bg);
-      transform: none;
-      box-shadow: none;
-    }
-    .card.is-todo:hover::before { opacity: 0; }
-    .card-icon {
-      width: 48px;
-      height: 48px;
-      background: linear-gradient(135deg, var(--brand), var(--brand-2));
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 1.25rem;
-      font-size: 1.5rem;
-    }
-    .card h2 {
-      font-size: 1.5rem;
-      margin-bottom: 0.75rem;
-      font-weight: 600;
-    }
-    .card p {
-      color: var(--muted);
-      font-size: 0.95rem;
-      line-height: 1.6;
-      margin-bottom: 1rem;
-    }
-    .card-meta {
-      display: flex;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-      margin-top: 1rem;
-    }
-    .chip {
-      font-size: 0.75rem;
-      padding: 0.25rem 0.75rem;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      color: var(--muted);
-    }
-    footer {
-      position: relative;
-      z-index: 1;
-      text-align: center;
-      padding: 1.5rem 4%;
-      color: var(--muted);
-      font-size: 0.875rem;
-      border-top: 1px solid var(--border);
-    }
-    @media (min-width: 1024px) {
-      /* 单屏铺满，但装不下时允许滚动：原来 height:100% + overflow:hidden
-         会在矮窗口下把最下面一排卡片直接裁掉，且滚不到 */
-      html { height: 100%; }
-      body { height: auto; min-height: 100%; overflow: visible; }
-      main {
-        min-height: 0;
-        max-width: 1600px;
-        padding: clamp(1rem, 2vh, 2rem) 3%;
-        overflow: visible;
-        justify-content: center;
-      }
-      .hero {
-        margin-bottom: clamp(1rem, 3vh, 2rem);
-      }
-      .lead {
-        margin-bottom: 0;
-      }
-      .grid {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 1.5rem;
-        row-gap: clamp(0.75rem, 2vh, 1.5rem);
-      }
-      .card {
-        padding: clamp(1.25rem, 2.5vh, 2rem) 2rem;
-      }
-      .card-icon {
-        margin-bottom: clamp(0.75rem, 2vh, 1.25rem);
-      }
-      .card p {
-        margin-bottom: 0.75rem;
-      }
-      .card-meta {
-        margin-top: 0.75rem;
-      }
-    }
-    @media (min-width: 1600px) {
-      /* 宽屏仍保持四列，左右留白由 main 的固定宽度控制 */
-      .grid {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-      }
-    }
-    @media (min-width: 1024px) and (max-height: 800px) {
-      header,
-      footer {
-        padding-top: 0.875rem;
-        padding-bottom: 0.875rem;
-      }
-      main {
-        padding-top: 0.75rem;
-        padding-bottom: 0.75rem;
-      }
-      .hero {
-        margin-bottom: 0.75rem;
-      }
-      h1 {
-        font-size: 3rem;
-        margin-bottom: 0.5rem;
-      }
-      .lead {
-        font-size: 1rem;
-        line-height: 1.4;
-      }
-      .grid {
-        row-gap: 0.75rem;
-      }
-      .card {
-        padding: 1rem 1.5rem;
-      }
-      .card-icon {
-        width: 44px;
-        height: 44px;
-        margin-bottom: 0.75rem;
-      }
-      .card h2 {
-        font-size: 1.25rem;
-        margin-bottom: 0.375rem;
-      }
-      .card p {
-        font-size: 0.875rem;
-        line-height: 1.4;
-        margin-bottom: 0.5rem;
-      }
-      .card-meta {
-        margin-top: 0.5rem;
-      }
-    }
-    @media (max-width: 768px) {
-      header { padding: 1rem 5%; }
-      main { padding: 2rem 5%; }
-      .grid { grid-template-columns: 1fr; gap: 1rem; }
-      h1 { font-size: 2.25rem; }
-    }
-  </style>
+  <link rel="stylesheet" href="./assets/system.css?v=20261202f" />
+  <link rel="stylesheet" href="./assets/portal.css?v=20261202f" />
 </head>
 <body>
-  <div class="bg">
-    <div class="grid-lines"></div>
-    <div class="noise"></div>
-  </div>
+  <canvas class="ambient-grid-canvas" id="ambient-grid-canvas" style="position:fixed;inset:0;pointer-events:none;z-index:0;" aria-hidden="true"></canvas>
+  <div class="portal-progress" style="position:fixed;top:0;left:0;right:0;height:2px;pointer-events:none;z-index:60;" aria-hidden="true"><span id="portal-progress-bar"></span></div>
 
-  <header>
-    <a class="brand" href="/">
-      <span class="brand-mark"></span>
-      <span>SchoolDay</span>
-    </a>
-    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="切换主题">
-      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="12" cy="12" r="4"/>
-        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
-      </svg>
-      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
-      </svg>
-    </button>
+  <header class="cw-header">
+    <div class="cw-header-inner">
+      <a class="cw-brand" href="./index.html">
+        <span>欧阳</span>
+        <svg class="cw-slash cw-brand-slash" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M3 14L13 2"/>
+        </svg>
+        <span class="cw-brand-owner">工作台</span>
+      </a>
+
+      <nav class="cw-nav" aria-label="服务分类导航">
+        <button class="cw-nav-btn is-active" type="button" data-filter="all" aria-pressed="true">
+          <span>全部入口</span>
+          <span class="cw-nav-count">08</span>
+        </button>
+        <button class="cw-nav-btn" type="button" data-filter="ai" aria-pressed="false">
+          <span>AI 基础设施</span>
+          <span class="cw-nav-count">03</span>
+        </button>
+        <button class="cw-nav-btn" type="button" data-filter="work" aria-pressed="false">
+          <span>作品与投研</span>
+          <span class="cw-nav-count">02</span>
+        </button>
+        <button class="cw-nav-btn" type="button" data-filter="ops" aria-pressed="false">
+          <span>运维与安全</span>
+          <span class="cw-nav-count">03</span>
+        </button>
+        <a href="./site/index.html">
+          <span>个人作品集</span>
+          <svg class="cw-slash" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M4 12L12 4M6 4h6v6"/>
+          </svg>
+        </a>
+      </nav>
+
+      <div class="cw-controls">
+        <button class="cw-tool-btn" id="grid-toggle" type="button" aria-pressed="true" title="切换坐标底网 (G)">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+            <path d="M1 1h14v14H1zM6 1v14M11 1v14M1 6h14M1 11h14"/>
+          </svg>
+          <span id="grid-label">网格 ON</span>
+        </button>
+        <button class="cw-tool-btn" id="theme-toggle" type="button" aria-label="切换日间/夜间主题" title="切换主题 (T)">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" aria-hidden="true">
+            <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/>
+          </svg>
+          <span id="theme-label">日间</span>
+        </button>
+      </div>
+    </div>
   </header>
 
-  <main>
-    <div class="hero">
-      <h1>欧阳的主页</h1>
-      <p class="lead">WebGIS 开发 · AI Agent · 数据分析<br />一站式个人项目与工具集合</p>
-    </div>
+  <main class="portal-shell">
+    <section class="portal-hero" aria-label="控制台概览">
+      <div class="hero-left reveal-item" style="--d: 0ms;">
+        <div class="hero-lockup">
+          <span class="lockup-tick lockup-tick--tl" aria-hidden="true"></span>
+          <span class="lockup-tick lockup-tick--tr" aria-hidden="true"></span>
+          <span class="lockup-tick lockup-tick--bl" aria-hidden="true"></span>
+          <span class="lockup-tick lockup-tick--br" aria-hidden="true"></span>
 
-    <div class="grid">
-      <div class="card">
-        <div class="card-icon">📄</div>
-        <h2><button class="card-action" type="button" data-href="./site/index.html" aria-label="个人作品集（在新标签页打开）">个人作品集</button></h2>
-        <p>6 年 WebGIS 与二三维地图经验，聚焦空间智能与 AI Agent 落地</p>
-        <div class="card-meta">
-          <span class="chip">WebGIS</span>
-          <span class="chip">Cesium</span>
-          <span class="chip">AI Agent</span>
+          <div class="hero-emblem-box cw-dots" aria-hidden="true">
+            <svg class="hero-emblem-mark" viewBox="0 0 80 80" fill="none">
+              <!-- Architectural corner frame blocks -->
+              <path class="emblem-block-a" d="M10 10H46L34 22H22V48L10 60V10Z" fill="var(--ink)"/>
+              <path class="emblem-block-b" d="M70 70H34L46 58H58V32L70 20V70Z" fill="var(--ink)" opacity="0.16"/>
+              <!-- Bold Crouwel slanted cobalt parallelogram ribbon -->
+              <polygon class="emblem-ribbon" points="16,68 48,12 64,12 32,68" fill="var(--accent)"/>
+              <!-- Crisp square origin node -->
+              <rect class="emblem-dot" x="56" y="56" width="10" height="10" fill="var(--accent)"/>
+            </svg>
+          </div>
+
+          <h1 class="hero-display-title">
+            <span class="hero-title-line">欧阳的项目与</span>
+            <span class="hero-title-line hero-title-line--accent">工具控制台</span>
+          </h1>
+        </div>
+
+        <div class="hero-role-bar">
+          <div class="hero-role-items">
+            <span>WebGIS 工程</span>
+            <span class="role-sep" aria-hidden="true">/</span>
+            <span>AI Agent 基础设施</span>
+            <span class="role-sep" aria-hidden="true">/</span>
+            <span>自托管运维面板</span>
+          </div>
+          <span class="hero-role-badge">08 入口</span>
+        </div>
+
+        <div class="hero-command">
+          <label class="filter-field" for="service-filter">
+            <span class="filter-prefix" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="2" y="2" width="9" height="9"/>
+                <path d="M10.5 10.5L14.5 14.5"/>
+              </svg>
+            </span>
+            <input class="filter-input" id="service-filter" type="search" placeholder="筛选服务、域名或标签" autocomplete="off" />
+            <kbd class="filter-kbd" aria-hidden="true">/</kbd>
+            <button class="filter-clear" id="filter-clear" type="button" hidden>ESC 清除</button>
+          </label>
+          <div class="hero-actions">
+            <a class="cw-btn cw-btn--primary" href="./site/index.html">
+              <span>进入个人作品集</span>
+              <svg class="cw-slash" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M3 13L13 3"/>
+              </svg>
+            </a>
+            <a class="cw-btn cw-btn--secondary" href="#service-matrix">
+              <span>全部 8 个入口</span>
+              <svg class="cw-slash" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M3 13L13 3"/>
+              </svg>
+            </a>
+          </div>
         </div>
       </div>
 
-      <div class="card">
-        <div class="card-icon">📈</div>
-        <h2><button class="card-action" type="button" data-href="https://stock.datelive.de5.net/" aria-label="股票分析系统（在新标签页打开）">股票分析系统</button></h2>
-        <p>全市场扫描、竞价监控、历史回测与实时自选信号分析</p>
-        <div class="card-meta">
-          <span class="chip">股票</span>
-          <span class="chip">数据分析</span>
-          <span class="chip">邮箱 OTP</span>
+      <aside class="hero-stage reveal-item" style="--d: 90ms;" aria-label="交互式空间拓扑图与作品集快捷入口">
+        <div class="stage-topbar">
+          <span class="stage-status" id="stage-status">SYSTEM ATLAS · 08 NODES</span>
+          <div class="stage-domain-pills" role="group" aria-label="按领域高亮节点">
+            <button class="stage-pill" type="button" data-filter="ai" aria-pressed="false">AI</button>
+            <button class="stage-pill" type="button" data-filter="work" aria-pressed="false">作品</button>
+            <button class="stage-pill" type="button" data-filter="ops" aria-pressed="false">运维</button>
+          </div>
+        </div>
+
+        <div class="stage-canvas-wrap cw-dots" id="stage-canvas-wrap">
+          <canvas id="hero-canvas" role="img" aria-label="交互式空间网格节点图：悬停与点击可按领域联动筛选服务"></canvas>
+          <span class="stage-coord-readout" id="stage-coord-readout" aria-hidden="true">ALL · 08 NODES</span>
+        </div>
+
+        <a class="stage-portfolio-bar" href="./site/index.html">
+          <div class="stage-portfolio-info">
+            <strong>个人作品集 · WebGIS &amp; AI Agent</strong>
+            <span class="gate-badge gate-badge--open">公开访问</span>
+          </div>
+          <span class="stage-portfolio-cta">打开档案 ./site/ <span aria-hidden="true">↗</span></span>
+        </a>
+      </aside>
+    </section>
+
+    <section class="matrix-section" id="service-matrix" aria-labelledby="matrix-heading">
+      <div class="matrix-bar reveal-item" style="--d: 140ms;">
+        <div class="matrix-bar-left">
+          <h2 id="matrix-heading">服务入口</h2>
+          <span class="matrix-status" id="matrix-status">显示 8 / 8 项</span>
+          <span class="matrix-hint">Cloudflare OTP / 独立鉴权保护</span>
+        </div>
+        <div class="matrix-bar-right">
+          <button class="reset-filter-btn" id="reset-filter" type="button" hidden>重置筛选</button>
+          <div class="view-switch" role="group" aria-label="切换卡片或列表视图">
+            <button class="view-btn is-active" type="button" data-view="grid" aria-pressed="true">卡片</button>
+            <button class="view-btn" type="button" data-view="table" aria-pressed="false">索引表</button>
+          </div>
         </div>
       </div>
 
-      <div class="card">
-        <div class="card-icon">🛡️</div>
-        <h2><button class="card-action" type="button" data-href="https://3x-ui.datelive.de5.net/page/panel" aria-label="3x-ui 节点面板（在新标签页打开）">3x-ui 节点面板</button></h2>
-        <p>节点管理面板：多协议入站、流量统计与多用户配额</p>
-        <div class="card-meta">
-          <span class="chip">Xray</span>
-          <span class="chip">多协议</span>
-          <span class="chip">邮箱 OTP</span>
-        </div>
+      <div class="service-grid" id="service-grid">
+        <!-- 01: Portfolio -->
+        <article class="service-cell reveal-item" style="--d: 160ms;" data-domain="work" data-hotkey="1" data-node="0" data-search="个人作品集 portfolio webgis cesium ai agent 苍穹数码 简历 公开访问">
+          <div class="cell-top">
+            <span class="cell-code"><kbd class="cell-kbd">1</kbd><span>PORTFOLIO</span></span>
+            <span class="gate-badge gate-badge--open">公开访问</span>
+          </div>
+          <div class="cell-body">
+            <div class="cell-title-row">
+              <span class="cell-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square">
+                  <circle cx="12" cy="12" r="9"/>
+                  <path d="M3 12h18M12 3a13 13 0 0 1 0 18M12 3a13 13 0 0 0 0 18"/>
+                </svg>
+              </span>
+              <h3><a class="cell-link" href="./site/index.html">个人作品集</a></h3>
+            </div>
+            <p class="cell-desc">6 年 WebGIS 与三维仿真履历，含 AI Agent 工程实践。</p>
+          </div>
+          <div class="cell-foot">
+            <span class="cell-host">www.datelive.de5.net/site/</span>
+            <span class="cell-foot-arrow" aria-hidden="true">↗</span>
+          </div>
+        </article>
+
+        <!-- 02: Stock Analysis -->
+        <article class="service-cell reveal-item" style="--d: 200ms;" data-domain="work" data-hotkey="2" data-node="1" data-search="股票分析系统 stock 数据分析 竞价监控 历史回测 实时自选信号 邮箱 otp">
+          <div class="cell-top">
+            <span class="cell-code"><kbd class="cell-kbd">2</kbd><span>QUANT</span></span>
+            <span class="gate-badge gate-badge--otp">邮箱 OTP</span>
+          </div>
+          <div class="cell-body">
+            <div class="cell-title-row">
+              <span class="cell-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square">
+                  <path d="M4 19h16M6 15l4-4 4 2 5-6M15 7h4v4"/>
+                </svg>
+              </span>
+              <h3><a class="cell-link" href="https://stock.datelive.de5.net/" target="_blank" rel="noopener noreferrer">股票分析系统</a></h3>
+            </div>
+            <p class="cell-desc">全市场扫描、竞价监控、历史回测与实时自选信号。</p>
+          </div>
+          <div class="cell-foot">
+            <span class="cell-host">stock.datelive.de5.net</span>
+            <span class="cell-foot-arrow" aria-hidden="true">↗</span>
+          </div>
+        </article>
+
+        <!-- 03: CPAMP -->
+        <article class="service-cell reveal-item" style="--d: 240ms;" data-domain="ai" data-hotkey="3" data-node="2" data-search="cpamp 管理面板 cliproxyapi 成本分析 配额 请求记录 邮箱 otp ai">
+          <div class="cell-top">
+            <span class="cell-code"><kbd class="cell-kbd">3</kbd><span>API OPS</span></span>
+            <span class="gate-badge gate-badge--otp">邮箱 OTP</span>
+          </div>
+          <div class="cell-body">
+            <div class="cell-title-row">
+              <span class="cell-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square">
+                  <path d="M4 20V10h4v10H4zM10 20V4h4v16h-4zM16 20v-7h4v7h-4z"/>
+                </svg>
+              </span>
+              <h3><a class="cell-link" href="https://cpamp.datelive.de5.net" target="_blank" rel="noopener noreferrer">CPAMP 管理面板</a></h3>
+            </div>
+            <p class="cell-desc">CLIProxyAPI 请求记录、成本分析与配额健康度视图。</p>
+          </div>
+          <div class="cell-foot">
+            <span class="cell-host">cpamp.datelive.de5.net</span>
+            <span class="cell-foot-arrow" aria-hidden="true">↗</span>
+          </div>
+        </article>
+
+        <!-- 04: New API -->
+        <article class="service-cell reveal-item" style="--d: 280ms;" data-domain="ai" data-hotkey="4" data-node="3" data-search="new api 网关 llm 大模型 上游渠道 密钥 额度管理 token 需登录 ai">
+          <div class="cell-top">
+            <span class="cell-code"><kbd class="cell-kbd">4</kbd><span>LLM GW</span></span>
+            <span class="gate-badge gate-badge--login">需登录</span>
+          </div>
+          <div class="cell-body">
+            <div class="cell-title-row">
+              <span class="cell-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square">
+                  <rect x="3" y="4" width="7" height="7"/>
+                  <rect x="14" y="4" width="7" height="7"/>
+                  <rect x="8.5" y="14" width="7" height="7"/>
+                  <path d="M6.5 11v2h11v-2M12 13v1"/>
+                </svg>
+              </span>
+              <h3><a class="cell-link" href="https://newapi.datelive.de5.net/" target="_blank" rel="noopener noreferrer">New API 网关</a></h3>
+            </div>
+            <p class="cell-desc">大模型统一网关：多上游渠道调度、密钥与额度管理。</p>
+          </div>
+          <div class="cell-foot">
+            <span class="cell-host">newapi.datelive.de5.net</span>
+            <span class="cell-foot-arrow" aria-hidden="true">↗</span>
+          </div>
+        </article>
+
+        <!-- 05: Magpie -->
+        <article class="service-cell reveal-item" style="--d: 320ms;" data-domain="ai" data-hotkey="5" data-node="4" data-search="magpie 在线代理 oracle llm 多模型聚合 token 控制 用量管理 邮箱 otp ai">
+          <div class="cell-top">
+            <span class="cell-code"><kbd class="cell-kbd">5</kbd><span>PROXY</span></span>
+            <span class="gate-badge gate-badge--otp">邮箱 OTP</span>
+          </div>
+          <div class="cell-body">
+            <div class="cell-title-row">
+              <span class="cell-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square">
+                  <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/>
+                  <path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/>
+                </svg>
+              </span>
+              <h3><a class="cell-link" href="https://magpie.datelive.de5.net" target="_blank" rel="noopener noreferrer">Magpie 在线代理</a></h3>
+            </div>
+            <p class="cell-desc">Oracle 实例：多模型聚合接入、Token 控制与用量统计。</p>
+          </div>
+          <div class="cell-foot">
+            <span class="cell-host">magpie.datelive.de5.net</span>
+            <span class="cell-foot-arrow" aria-hidden="true">↗</span>
+          </div>
+        </article>
+
+        <!-- 06: 3x-ui -->
+        <article class="service-cell reveal-item" style="--d: 360ms;" data-domain="ops" data-hotkey="6" data-node="5" data-search="3x-ui 节点面板 xray 多协议 入站 流量统计 多用户配额 邮箱 otp">
+          <div class="cell-top">
+            <span class="cell-code"><kbd class="cell-kbd">6</kbd><span>NETWORK</span></span>
+            <span class="gate-badge gate-badge--otp">邮箱 OTP</span>
+          </div>
+          <div class="cell-body">
+            <div class="cell-title-row">
+              <span class="cell-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square">
+                  <rect x="3" y="4" width="18" height="6"/>
+                  <rect x="3" y="14" width="18" height="6"/>
+                  <path d="M7 7h2M7 17h2M15 7h2M15 17h2"/>
+                </svg>
+              </span>
+              <h3><a class="cell-link" href="https://3x-ui.datelive.de5.net/page/panel" target="_blank" rel="noopener noreferrer">3x-ui 节点面板</a></h3>
+            </div>
+            <p class="cell-desc">多协议入站配置、实时流量统计与多用户配额控制。</p>
+          </div>
+          <div class="cell-foot">
+            <span class="cell-host">3x-ui.datelive.de5.net</span>
+            <span class="cell-foot-arrow" aria-hidden="true">↗</span>
+          </div>
+        </article>
+
+        <!-- 07: Komari -->
+        <article class="service-cell reveal-item" style="--d: 400ms;" data-domain="ops" data-hotkey="7" data-node="6" data-search="komari 服务器监控 多机 在线率 负载 内存 流量 看板 需登录">
+          <div class="cell-top">
+            <span class="cell-code"><kbd class="cell-kbd">7</kbd><span>MONITOR</span></span>
+            <span class="gate-badge gate-badge--login">需登录</span>
+          </div>
+          <div class="cell-body">
+            <div class="cell-title-row">
+              <span class="cell-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square">
+                  <rect x="3" y="4" width="18" height="16"/>
+                  <path d="M6 13h3l2-4 3 6 2-2h2"/>
+                </svg>
+              </span>
+              <h3><a class="cell-link" href="https://komari.datelive.de5.net/" target="_blank" rel="noopener noreferrer">Komari 服务器监控</a></h3>
+            </div>
+            <p class="cell-desc">多机在线率、系统负载、内存占比与网络流量看板。</p>
+          </div>
+          <div class="cell-foot">
+            <span class="cell-host">komari.datelive.de5.net</span>
+            <span class="cell-foot-arrow" aria-hidden="true">↗</span>
+          </div>
+        </article>
+
+        <!-- 08: CrowdSec -->
+        <article class="service-cell reveal-item" style="--d: 440ms;" data-domain="ops" data-hotkey="8" data-node="7" data-search="crowdsec 入侵防护 安全 ips 威胁情报 ip封禁 告警 拦截记录 邮箱 otp">
+          <div class="cell-top">
+            <span class="cell-code"><kbd class="cell-kbd">8</kbd><span>SECURITY</span></span>
+            <span class="gate-badge gate-badge--otp">邮箱 OTP</span>
+          </div>
+          <div class="cell-body">
+            <div class="cell-title-row">
+              <span class="cell-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square">
+                  <path d="M12 3l8 3v6c0 5-3.4 8.2-8 9.5C7.4 20.2 4 17 4 12V6l8-3z"/>
+                  <path d="M9 12l2 2 4-4"/>
+                </svg>
+              </span>
+              <h3><a class="cell-link" href="https://crowdsec.datelive.de5.net" target="_blank" rel="noopener noreferrer">CrowdSec 入侵防护</a></h3>
+            </div>
+            <p class="cell-desc">威胁情报驱动的入侵告警、IP 封禁与拦截记录。</p>
+          </div>
+          <div class="cell-foot">
+            <span class="cell-host">crowdsec.datelive.de5.net</span>
+            <span class="cell-foot-arrow" aria-hidden="true">↗</span>
+          </div>
+        </article>
       </div>
 
-      <div class="card">
-        <div class="card-icon">📡</div>
-        <h2><button class="card-action" type="button" data-href="https://komari.datelive.de5.net/" aria-label="Komari 服务器监控（在新标签页打开）">Komari 服务器监控</button></h2>
-        <p>多机在线率、负载、内存与流量的实时看板</p>
-        <div class="card-meta">
-          <span class="chip">监控</span>
-          <span class="chip">多机</span>
-          <span class="chip">需登录</span>
-        </div>
+      <div class="service-table-wrap" id="service-table-wrap" hidden>
+        <table class="service-table">
+          <thead>
+            <tr>
+              <th>序号</th>
+              <th>快捷键</th>
+              <th>服务名称</th>
+              <th>目标地址</th>
+              <th>功能概要</th>
+              <th>鉴权方式</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-domain="work" data-search="个人作品集 portfolio webgis cesium ai agent 苍穹数码 简历">
+              <td class="cw-coord-tag">01</td>
+              <td><kbd class="cell-kbd">1</kbd></td>
+              <td class="table-name">个人作品集</td>
+              <td class="table-host">www.datelive.de5.net/site/</td>
+              <td>6 年 WebGIS 与三维仿真履历，含 AI Agent 工程实践</td>
+              <td><span class="gate-badge gate-badge--open">公开访问</span></td>
+              <td><a class="table-launch" href="./site/index.html">打开 /</a></td>
+            </tr>
+            <tr data-domain="work" data-search="股票分析系统 stock 数据分析 竞价监控 历史回测 邮箱 otp">
+              <td class="cw-coord-tag">02</td>
+              <td><kbd class="cell-kbd">2</kbd></td>
+              <td class="table-name">股票分析系统</td>
+              <td class="table-host">stock.datelive.de5.net</td>
+              <td>全市场扫描、竞价监控、历史回测与实时自选信号</td>
+              <td><span class="gate-badge gate-badge--otp">邮箱 OTP</span></td>
+              <td><a class="table-launch" href="https://stock.datelive.de5.net/" target="_blank" rel="noopener noreferrer">打开 ↗</a></td>
+            </tr>
+            <tr data-domain="ai" data-search="cpamp 管理面板 cliproxyapi 成本分析 配额 请求记录 邮箱 otp ai">
+              <td class="cw-coord-tag">03</td>
+              <td><kbd class="cell-kbd">3</kbd></td>
+              <td class="table-name">CPAMP 管理面板</td>
+              <td class="table-host">cpamp.datelive.de5.net</td>
+              <td>CLIProxyAPI 请求记录、成本分析与配额健康度视图</td>
+              <td><span class="gate-badge gate-badge--otp">邮箱 OTP</span></td>
+              <td><a class="table-launch" href="https://cpamp.datelive.de5.net" target="_blank" rel="noopener noreferrer">打开 ↗</a></td>
+            </tr>
+            <tr data-domain="ai" data-search="new api 网关 llm 大模型 上游渠道 密钥 额度管理 需登录 ai">
+              <td class="cw-coord-tag">04</td>
+              <td><kbd class="cell-kbd">4</kbd></td>
+              <td class="table-name">New API 网关</td>
+              <td class="table-host">newapi.datelive.de5.net</td>
+              <td>大模型统一网关：多上游渠道调度、密钥与额度管理</td>
+              <td><span class="gate-badge gate-badge--login">需登录</span></td>
+              <td><a class="table-launch" href="https://newapi.datelive.de5.net/" target="_blank" rel="noopener noreferrer">打开 ↗</a></td>
+            </tr>
+            <tr data-domain="ai" data-search="magpie 在线代理 oracle llm 多模型聚合 token 控制 邮箱 otp ai">
+              <td class="cw-coord-tag">05</td>
+              <td><kbd class="cell-kbd">5</kbd></td>
+              <td class="table-name">Magpie 在线代理</td>
+              <td class="table-host">magpie.datelive.de5.net</td>
+              <td>Oracle 实例：多模型聚合接入、Token 控制与用量统计</td>
+              <td><span class="gate-badge gate-badge--otp">邮箱 OTP</span></td>
+              <td><a class="table-launch" href="https://magpie.datelive.de5.net" target="_blank" rel="noopener noreferrer">打开 ↗</a></td>
+            </tr>
+            <tr data-domain="ops" data-search="3x-ui 节点面板 xray 多协议 入站 流量统计 多用户配额 邮箱 otp">
+              <td class="cw-coord-tag">06</td>
+              <td><kbd class="cell-kbd">6</kbd></td>
+              <td class="table-name">3x-ui 节点面板</td>
+              <td class="table-host">3x-ui.datelive.de5.net</td>
+              <td>多协议入站配置、实时流量统计与多用户配额控制</td>
+              <td><span class="gate-badge gate-badge--otp">邮箱 OTP</span></td>
+              <td><a class="table-launch" href="https://3x-ui.datelive.de5.net/page/panel" target="_blank" rel="noopener noreferrer">打开 ↗</a></td>
+            </tr>
+            <tr data-domain="ops" data-search="komari 服务器监控 多机 在线率 负载 内存 流量 看板 需登录">
+              <td class="cw-coord-tag">07</td>
+              <td><kbd class="cell-kbd">7</kbd></td>
+              <td class="table-name">Komari 服务器监控</td>
+              <td class="table-host">komari.datelive.de5.net</td>
+              <td>多机在线率、系统负载、内存占比与网络流量看板</td>
+              <td><span class="gate-badge gate-badge--login">需登录</span></td>
+              <td><a class="table-launch" href="https://komari.datelive.de5.net/" target="_blank" rel="noopener noreferrer">打开 ↗</a></td>
+            </tr>
+            <tr data-domain="ops" data-search="crowdsec 入侵防护 安全 ips 威胁情报 ip封禁 告警 拦截记录 邮箱 otp">
+              <td class="cw-coord-tag">08</td>
+              <td><kbd class="cell-kbd">8</kbd></td>
+              <td class="table-name">CrowdSec 入侵防护</td>
+              <td class="table-host">crowdsec.datelive.de5.net</td>
+              <td>威胁情报驱动的入侵告警、IP 封禁与拦截记录</td>
+              <td><span class="gate-badge gate-badge--otp">邮箱 OTP</span></td>
+              <td><a class="table-launch" href="https://crowdsec.datelive.de5.net" target="_blank" rel="noopener noreferrer">打开 ↗</a></td>
+            </tr>
+          </tbody>
+        </table>
       </div>
 
-      <div class="card">
-        <div class="card-icon">🚨</div>
-        <h2><button class="card-action" type="button" data-href="https://crowdsec.datelive.de5.net" aria-label="CrowdSec 入侵防护（在新标签页打开）">CrowdSec 入侵防护</button></h2>
-        <p>基于社区威胁情报的入侵检测与 IP 封禁：告警、决策与拦截记录</p>
-        <div class="card-meta">
-          <span class="chip">安全</span>
-          <span class="chip">IPS</span>
-          <span class="chip">邮箱 OTP</span>
-        </div>
+      <div class="empty-state" id="empty-state" hidden>
+        <p>没有找到与 <strong id="empty-query">当前筛选</strong> 匹配的服务入口。</p>
+        <button class="cw-btn cw-btn--secondary" id="empty-reset" type="button">
+          <span>恢复显示全部 8 项</span>
+          <svg class="cw-slash" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M3 13L13 3"/>
+          </svg>
+        </button>
       </div>
-
-      <div class="card">
-        <div class="card-icon">📊</div>
-        <h2><button class="card-action" type="button" data-href="https://cpamp.datelive.de5.net" aria-label="CPAMP 管理面板（在新标签页打开）">CPAMP 管理面板</button></h2>
-        <p>自托管的 CLIProxyAPI 管理面板：请求记录、用量与成本分析、配额与账号健康度</p>
-        <div class="card-meta">
-          <span class="chip">CLIProxyAPI</span>
-          <span class="chip">成本分析</span>
-          <span class="chip">邮箱 OTP</span>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-icon">🔌</div>
-        <h2><button class="card-action" type="button" data-href="https://newapi.datelive.de5.net/" aria-label="New API 网关（在新标签页打开）">New API 网关</button></h2>
-        <p>大模型 API 统一网关：多上游渠道、密钥与额度管理、用量统计</p>
-        <div class="card-meta">
-          <span class="chip">LLM</span>
-          <span class="chip">网关</span>
-          <span class="chip">需登录</span>
-        </div>
-      </div>
-
-
-      <div class="card">
-        <div class="card-icon">🔮</div>
-        <h2><button class="card-action" type="button" data-href="https://magpie.datelive.de5.net" aria-label="Magpie 在线代理（在新标签页打开）">Magpie 在线代理</button></h2>
-        <p>Oracle 上的在线 Magpie：多模型聚合、Token 控制与用量管理</p>
-        <div class="card-meta">
-          <span class="chip">LLM</span>
-          <span class="chip">在线代理</span>
-          <span class="chip">邮箱 OTP</span>
-        </div>
-      </div>
-
-    </div>
+    </section>
   </main>
 
-  <footer>
-    <p>© <span id="year"></span> 欧阳 · SchoolDay · Built with passion</p>
+  <footer class="cw-footer">
+    <div class="cw-footer-inner">
+      <div class="cw-footer-cell">
+        <span><strong>© <span id="year"></span> 欧阳 · 工作台</strong></span>
+        <span class="cw-footer-mono">www.datelive.de5.net</span>
+      </div>
+      <div class="cw-footer-cell">
+        <span>快捷键</span>
+        <span class="cw-footer-mono">/ 筛选 · 1-8 直达 · G 网格 · T 主题</span>
+      </div>
+      <div class="cw-footer-cell">
+        <span>访问控制</span>
+        <span class="cw-footer-mono">Cloudflare Zero Trust Access</span>
+      </div>
+    </div>
   </footer>
 
-  <script>
-    const year = document.getElementById('year');
-    if (year) year.textContent = String(new Date().getFullYear());
-
-    // 卡片跳转：button + JS，而不是 a[href] —— 这样悬停时浏览器不弹目标地址提示条。
-    // 取舍：中键/Ctrl+点击新标签、右键"复制链接地址"不可用。
-    document.querySelectorAll('.card-action[data-href]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const url = btn.dataset.href;
-        if (url) window.open(url, '_blank', 'noopener,noreferrer');
-      });
-    });
-
-    const root = document.documentElement;
-    const themeToggle = document.getElementById('theme-toggle');
-    const THEME_KEY = 'schoolday-theme';
-
-    // 主题的"首帧定调"已由 head 里的内联脚本完成，这里只负责手动切换与跟随系统。
-    // persist=false 用于跟随系统：不写 localStorage，否则首次访问就把系统偏好锁死了。
-    function applyTheme(theme, persist) {
-      const next = theme === 'light' ? 'light' : 'dark';
-      root.setAttribute('data-theme', next);
-      if (persist) { try { localStorage.setItem(THEME_KEY, next); } catch (_) {} }
-    }
-
-    function applyThemeWithTransition(theme) {
-      const next = theme === 'light' ? 'light' : 'dark';
-      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-      if (reduced || typeof document.startViewTransition !== 'function') {
-        applyTheme(next, true);
-        return;
-      }
-
-      document.startViewTransition(() => {
-        applyTheme(next, true);
-      });
-    }
-
-    if (themeToggle) {
-      themeToggle.addEventListener('click', () => {
-        const current = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
-        applyThemeWithTransition(current === 'dark' ? 'light' : 'dark');
-      });
-    }
-
-    // 用户没手动选过时，跟随系统主题的实时变化；选过就以用户为准
-    const mql = window.matchMedia('(prefers-color-scheme: light)');
-    const onSystemTheme = (e) => {
-      let saved = null;
-      try { saved = localStorage.getItem(THEME_KEY); } catch (_) {}
-      if (!saved) applyTheme(e.matches ? 'light' : 'dark', false);
-    };
-    if (mql.addEventListener) mql.addEventListener('change', onSystemTheme);
-    else if (mql.addListener) mql.addListener(onSystemTheme);
-  </script>
+  <script src="./assets/core.js?v=20261202b"></script>
+  <script src="./assets/portal.js?v=20261202b"></script>
 </body>
 </html>

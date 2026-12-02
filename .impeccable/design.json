@@ -1,0 +1,325 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-02T11:42:00+08:00",
+  "title": "Design System: SchoolDay Portal & Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "cobalt-primary": {
+        "role": "primary",
+        "displayName": "Electric Cobalt",
+        "canonical": "#0057FF",
+        "tonalRamp": [
+          "oklch(22% 0.14 262)",
+          "oklch(32% 0.18 262)",
+          "oklch(42% 0.22 262)",
+          "oklch(52% 0.25 262)",
+          "oklch(62% 0.22 262)",
+          "oklch(72% 0.16 262)",
+          "oklch(84% 0.09 262)",
+          "oklch(94% 0.03 262)"
+        ]
+      },
+      "cobalt-text": {
+        "role": "primary",
+        "displayName": "Cobalt Text",
+        "canonical": "#004EEB",
+        "tonalRamp": [
+          "oklch(20% 0.13 262)",
+          "oklch(30% 0.17 262)",
+          "oklch(40% 0.21 262)",
+          "oklch(49% 0.24 262)",
+          "oklch(60% 0.21 262)",
+          "oklch(71% 0.15 262)",
+          "oklch(83% 0.08 262)",
+          "oklch(94% 0.03 262)"
+        ]
+      },
+      "cobalt-deep": {
+        "role": "primary",
+        "displayName": "Cobalt Deep",
+        "canonical": "#0044CC",
+        "tonalRamp": [
+          "oklch(18% 0.12 262)",
+          "oklch(28% 0.16 262)",
+          "oklch(37% 0.20 262)",
+          "oklch(45% 0.22 262)",
+          "oklch(57% 0.19 262)",
+          "oklch(69% 0.14 262)",
+          "oklch(82% 0.08 262)",
+          "oklch(93% 0.03 262)"
+        ]
+      },
+      "cobalt-dark": {
+        "role": "primary",
+        "displayName": "Night Blueprint Cobalt",
+        "canonical": "#4C8BFF",
+        "tonalRamp": [
+          "oklch(22% 0.11 260)",
+          "oklch(34% 0.14 260)",
+          "oklch(46% 0.17 260)",
+          "oklch(58% 0.19 260)",
+          "oklch(66% 0.18 260)",
+          "oklch(75% 0.14 260)",
+          "oklch(86% 0.08 260)",
+          "oklch(95% 0.03 260)"
+        ]
+      },
+      "drafting-paper": {
+        "role": "neutral",
+        "displayName": "Drafting Paper",
+        "canonical": "#F5F7FA",
+        "tonalRamp": [
+          "oklch(18% 0.015 255)",
+          "oklch(30% 0.015 255)",
+          "oklch(44% 0.014 255)",
+          "oklch(58% 0.012 255)",
+          "oklch(72% 0.010 255)",
+          "oklch(84% 0.008 255)",
+          "oklch(92% 0.006 255)",
+          "oklch(97% 0.004 255)"
+        ]
+      },
+      "surface-sheet": {
+        "role": "neutral",
+        "displayName": "Surface Sheet",
+        "canonical": "#FFFFFF",
+        "tonalRamp": [
+          "oklch(16% 0 0)",
+          "oklch(28% 0 0)",
+          "oklch(42% 0 0)",
+          "oklch(56% 0 0)",
+          "oklch(70% 0 0)",
+          "oklch(82% 0 0)",
+          "oklch(92% 0 0)",
+          "oklch(100% 0 0)"
+        ]
+      },
+      "blueprint-night": {
+        "role": "neutral",
+        "displayName": "Night Blueprint",
+        "canonical": "#0B0F17",
+        "tonalRamp": [
+          "oklch(16% 0.020 258)",
+          "oklch(24% 0.024 258)",
+          "oklch(34% 0.024 258)",
+          "oklch(46% 0.022 258)",
+          "oklch(58% 0.020 258)",
+          "oklch(72% 0.016 258)",
+          "oklch(84% 0.010 258)",
+          "oklch(94% 0.006 258)"
+        ]
+      },
+      "ink-primary": {
+        "role": "neutral",
+        "displayName": "Drafting Ink",
+        "canonical": "#111111",
+        "tonalRamp": [
+          "oklch(17% 0 0)",
+          "oklch(26% 0 0)",
+          "oklch(38% 0 0)",
+          "oklch(50% 0 0)",
+          "oklch(64% 0 0)",
+          "oklch(76% 0 0)",
+          "oklch(88% 0 0)",
+          "oklch(96% 0 0)"
+        ]
+      },
+      "rule-hairline": {
+        "role": "neutral",
+        "displayName": "Coordinate Rule",
+        "canonical": "#CBD5E5",
+        "tonalRamp": [
+          "oklch(20% 0.025 256)",
+          "oklch(32% 0.028 256)",
+          "oklch(45% 0.028 256)",
+          "oklch(58% 0.026 256)",
+          "oklch(70% 0.024 256)",
+          "oklch(81% 0.022 256)",
+          "oklch(87% 0.020 256)",
+          "oklch(95% 0.010 256)"
+        ]
+      },
+      "gate-open-ink": {
+        "role": "semantic",
+        "displayName": "Public Open Gate",
+        "canonical": "#065F46",
+        "tonalRamp": [
+          "oklch(22% 0.07 162)",
+          "oklch(34% 0.09 162)",
+          "oklch(43% 0.11 162)",
+          "oklch(54% 0.12 162)",
+          "oklch(66% 0.11 162)",
+          "oklch(78% 0.08 162)",
+          "oklch(89% 0.04 162)",
+          "oklch(97% 0.02 162)"
+        ]
+      },
+      "gate-login-ink": {
+        "role": "semantic",
+        "displayName": "Independent Login Gate",
+        "canonical": "#9A3412",
+        "tonalRamp": [
+          "oklch(24% 0.09 42)",
+          "oklch(36% 0.12 42)",
+          "oklch(45% 0.14 42)",
+          "oklch(56% 0.15 42)",
+          "oklch(68% 0.13 42)",
+          "oklch(79% 0.09 42)",
+          "oklch(90% 0.04 42)",
+          "oklch(97% 0.02 42)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Oversized datum numbers and AI pipeline step numerals."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Portfolio primary first-viewport greeting title."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Root workbench heading, section titles, and project headings."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Summaries, experience narratives, and service cell descriptions."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Monospace coordinates, hostnames, badges, and keyboard indicators."
+      }
+    },
+    "shadows": [
+      {
+        "name": "tile-active-underline",
+        "value": "inset 0 -3px 0 #0057FF",
+        "purpose": "Selected domain filter tile bottom accent bar (zero blur, flat grid architecture)."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-snappy",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Fast exponential snap for nav hover washes, button slash nudges (140ms-180ms), and theme View Transitions (0.32s)."
+      }
+    ],
+    "breakpoints": [
+      { "name": "portal-stack", "value": "1180px" },
+      { "name": "portfolio-stack", "value": "1100px" },
+      { "name": "header-wrap", "value": "960px" },
+      { "name": "mobile-grid", "value": "720px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Electric Cobalt zero-radius primary CTA with animated 45-degree diagonal slash.",
+      "html": "<a class=\"ds-btn ds-btn-primary\" href=\"#\"><span>进入个人作品集</span><svg class=\"ds-slash\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path d=\"M3 13L13 3\"/></svg></a>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: space-between; gap: 18px; min-height: 48px; padding: 13px 18px; font-family: var(--font-sans, \"Public Sans\", sans-serif); font-size: 0.92rem; font-weight: 600; letter-spacing: 0.02em; text-decoration: none; border-radius: 0; border: 1px solid transparent; cursor: pointer; transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1), border-color 160ms cubic-bezier(0.22, 1, 0.36, 1), color 160ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-btn-primary { background: var(--accent, #0057FF); border-color: var(--accent, #0057FF); color: #FFFFFF; } .ds-btn-primary:hover { background: var(--accent-hover, #0044CC); border-color: var(--accent-hover, #0044CC); } .ds-btn-primary:focus-visible { outline: 2px solid var(--accent-text, #004EEB); outline-offset: 2px; } .ds-slash { width: 14px; height: 14px; flex-shrink: 0; transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-btn:hover .ds-slash { transform: translate(2px, -2px); }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "1px hairline neutral CTA with cobalt diagonal slash for secondary navigation.",
+      "html": "<a class=\"ds-btn ds-btn-secondary\" href=\"#service-matrix\"><span>浏览全部 8 个入口</span><svg class=\"ds-slash\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path d=\"M3 13L13 3\"/></svg></a>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: space-between; gap: 18px; min-height: 48px; padding: 13px 18px; font-family: var(--font-sans, \"Public Sans\", sans-serif); font-size: 0.92rem; font-weight: 600; letter-spacing: 0.02em; text-decoration: none; border-radius: 0; border: 1px solid var(--ink, #111111); cursor: pointer; transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1), border-color 160ms cubic-bezier(0.22, 1, 0.36, 1), color 160ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-btn-secondary { background: var(--surface, #FFFFFF); color: var(--ink, #111111); } .ds-btn-secondary:hover { background: var(--surface-hover, #F0F5FF); border-color: var(--accent-text, #004EEB); color: var(--accent-text, #004EEB); } .ds-btn-secondary:focus-visible { outline: 2px solid var(--accent-text, #004EEB); outline-offset: 2px; } .ds-slash { width: 14px; height: 14px; color: var(--accent-text, #004EEB); transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-btn:hover .ds-slash { transform: translate(2px, -2px); }"
+    },
+    {
+      "name": "Top Navigation Tabs",
+      "kind": "nav",
+      "refersTo": "nav-tab",
+      "description": "1px rule-separated sticky navigation bar with 45-degree clipped cobalt parallelogram active state.",
+      "html": "<nav class=\"ds-nav\"><button class=\"ds-nav-btn is-active\" type=\"button\"><span>全部入口</span><span class=\"ds-nav-count\">08</span></button><button class=\"ds-nav-btn\" type=\"button\"><span>AI 基础设施</span><span class=\"ds-nav-count\">03</span></button></nav>",
+      "css": ".ds-nav { display: flex; align-items: stretch; border-top: 1px solid var(--rule, #CBD5E5); border-bottom: 1px solid var(--rule-accent, #0057FF); background: var(--surface, #FFFFFF); } .ds-nav-btn { position: relative; appearance: none; background: transparent; border: 0; border-right: 1px solid var(--rule, #CBD5E5); color: var(--ink-2, #394354); font-family: var(--font-sans, \"Public Sans\", sans-serif); font-size: 0.84rem; font-weight: 600; padding: 0 18px; min-height: 60px; display: inline-flex; align-items: center; gap: 7px; cursor: pointer; transition: color 150ms cubic-bezier(0.22, 1, 0.36, 1), background-color 150ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-nav-btn:hover { color: var(--accent-text, #004EEB); background: var(--surface-hover, #F0F5FF); } .ds-nav-btn:focus-visible { outline: 2px solid var(--accent-text, #004EEB); outline-offset: -2px; } .ds-nav-btn.is-active { color: #FFFFFF; z-index: 1; } .ds-nav-btn.is-active::before { content: \"\"; position: absolute; inset: 0 2px; z-index: -1; background: #0057FF; clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%); } .ds-nav-count { font-family: var(--font-mono, \"JetBrains Mono\", monospace); font-size: 0.72rem; opacity: 0.78; }"
+    },
+    {
+      "name": "Service Search Input",
+      "kind": "input",
+      "refersTo": "filter-input",
+      "description": "Zero-radius command filter input with tinted `/` monospace prefix.",
+      "html": "<label class=\"ds-filter-field\"><span class=\"ds-filter-prefix\">/</span><input class=\"ds-filter-input\" type=\"search\" placeholder=\"筛选服务、域名或标签（/ 聚焦，1–8 直达）\" /></label>",
+      "css": ".ds-filter-field { display: flex; align-items: stretch; border: 1px solid var(--rule-strong, #111111); background: var(--surface, #FFFFFF); border-radius: 0; transition: border-color 150ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-filter-field:focus-within { border-color: var(--accent-text, #004EEB); } .ds-filter-prefix { display: inline-flex; align-items: center; padding: 0 12px; border-right: 1px solid var(--rule, #CBD5E5); background: var(--surface-alt, #EDF1F8); font-family: var(--font-mono, \"JetBrains Mono\", monospace); font-size: 0.78rem; font-weight: 700; color: var(--accent-text, #004EEB); } .ds-filter-input { flex: 1; min-width: 0; border: 0; background: transparent; color: var(--ink, #111111); font-family: var(--font-sans, \"Public Sans\", sans-serif); font-size: 0.92rem; padding: 12px 14px; outline: none; } .ds-filter-input::placeholder { color: var(--ink-muted, #525D70); }"
+    },
+    {
+      "name": "Access Gate Badges",
+      "kind": "chip",
+      "refersTo": "gate-badge-otp",
+      "description": "Honest Zero Trust and authentication tier badges (Public Open, Email OTP, Independent Login).",
+      "html": "<div class=\"ds-gate-row\"><span class=\"ds-gate ds-gate-open\">公开访问</span><span class=\"ds-gate ds-gate-otp\">邮箱 OTP</span><span class=\"ds-gate ds-gate-login\">需登录</span></div>",
+      "css": ".ds-gate-row { display: inline-flex; gap: 8px; flex-wrap: wrap; } .ds-gate { font-family: var(--font-mono, \"JetBrains Mono\", monospace); font-size: 0.68rem; font-weight: 700; padding: 2px 7px; border: 1px solid; border-radius: 0; letter-spacing: 0.03em; } .ds-gate-open { color: var(--gate-open-ink, #065F46); background: var(--gate-open-bg, #ECFDF5); border-color: var(--gate-open-rule, #059669); } .ds-gate-otp { color: var(--gate-otp-ink, #004EEB); background: var(--gate-otp-bg, #EFF5FF); border-color: var(--gate-otp-rule, #0057FF); } .ds-gate-login { color: var(--gate-login-ink, #9A3412); background: var(--gate-login-bg, #FFF7ED); border-color: var(--gate-login-rule, #C2410C); }"
+    },
+    {
+      "name": "Service Index Cell",
+      "kind": "card",
+      "refersTo": "service-cell",
+      "description": "Orthogonal 1px-ruled launcher cell pairing hotkey badge, gate tag, vector icon, host, and bottom action bar.",
+      "html": "<article class=\"ds-service-cell\"><div class=\"ds-cell-top\"><span class=\"ds-cell-code\"><kbd class=\"ds-cell-kbd\">3</kbd><span>03 · API OPS</span></span><span class=\"ds-gate ds-gate-otp\">邮箱 OTP</span></div><div class=\"ds-cell-body\"><h3><a class=\"ds-cell-link\" href=\"#\">CPAMP 管理面板</a></h3><p class=\"ds-cell-desc\">自托管的 CLIProxyAPI 管理面板：请求记录、用量与成本分析、配额与账号健康度。</p><p class=\"ds-cell-host\">cpamp.datelive.de5.net</p></div><div class=\"ds-cell-foot\"><span>新标签打开</span><span>↗</span></div></article>",
+      "css": ".ds-service-cell { position: relative; background: var(--surface, #FFFFFF); border: 1px solid var(--rule, #CBD5E5); padding: 20px 20px 0; display: flex; flex-direction: column; justify-content: space-between; min-height: 240px; border-radius: 0; transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-service-cell:hover { background: var(--surface-hover, #F0F5FF); } .ds-cell-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; } .ds-cell-code { display: inline-flex; align-items: center; gap: 7px; font-family: var(--font-mono, monospace); font-size: 0.72rem; font-weight: 700; color: var(--ink-muted, #525D70); } .ds-cell-kbd { display: inline-grid; place-items: center; min-width: 20px; height: 20px; border: 1px solid var(--rule-strong, #111111); background: var(--surface-alt, #EDF1F8); color: var(--ink, #111111); font-size: 0.68rem; } .ds-gate { font-family: var(--font-mono, monospace); font-size: 0.68rem; font-weight: 700; padding: 2px 7px; border: 1px solid var(--gate-otp-rule, #0057FF); color: var(--gate-otp-ink, #004EEB); background: var(--gate-otp-bg, #EFF5FF); } .ds-cell-body h3 { margin: 0 0 8px; font-size: 1.12rem; font-weight: 700; color: var(--ink, #111111); } .ds-cell-link { color: inherit; text-decoration: none; } .ds-cell-link::after { content: \"\"; position: absolute; inset: 0; } .ds-cell-link:focus-visible { outline: none; } .ds-cell-link:focus-visible::after { outline: 2px solid var(--accent-text, #004EEB); outline-offset: -3px; } .ds-cell-desc { margin: 0 0 8px; font-size: 0.87rem; line-height: 1.55; color: var(--ink-2, #394354); } .ds-cell-host { margin: 0; font-family: var(--font-mono, monospace); font-size: 0.72rem; color: var(--ink-muted, #525D70); } .ds-cell-foot { margin: 16px -20px 0; padding: 10px 20px; border-top: 1px solid var(--rule, #CBD5E5); display: flex; justify-content: space-between; font-family: var(--font-mono, monospace); font-size: 0.72rem; font-weight: 600; color: var(--ink-muted, #525D70); transition: color 150ms, border-color 150ms; } .ds-service-cell:hover .ds-cell-foot { color: var(--accent-text, #004EEB); border-top-color: var(--accent-text, #004EEB); }"
+    },
+    {
+      "name": "Domain Filter Swatch Tile",
+      "kind": "custom",
+      "refersTo": "service-cell",
+      "description": "Crouwel swatch tile pairing geometric swatch icon (halftone dot, solid cobalt, or diagonal slash) with domain filter.",
+      "html": "<button class=\"ds-domain-tile is-selected\" type=\"button\"><span class=\"ds-domain-glyph\"></span><div><div class=\"ds-domain-title\">作品与投研</div><div class=\"ds-domain-desc\">个人作品集 · 股票分析</div></div></button>",
+      "css": ".ds-domain-tile { appearance: none; background: var(--surface, #FFFFFF); border: 1px solid var(--rule, #CBD5E5); padding: 16px; text-align: left; cursor: pointer; display: flex; flex-direction: column; gap: 10px; border-radius: 0; transition: background-color 150ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-domain-tile:hover { background: var(--surface-hover, #F0F5FF); } .ds-domain-tile.is-selected { background: var(--surface-alt, #EDF1F8); box-shadow: inset 0 -3px 0 var(--accent, #0057FF); } .ds-domain-tile:focus-visible { outline: 2px solid var(--accent-text, #004EEB); outline-offset: -2px; } .ds-domain-glyph { width: 34px; height: 34px; background: var(--accent, #0057FF); border: 1px solid var(--accent, #0057FF); } .ds-domain-title { font-family: var(--font-sans, sans-serif); font-size: 0.88rem; font-weight: 700; color: var(--ink, #111111); } .ds-domain-desc { font-size: 0.78rem; color: var(--ink-muted, #525D70); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Architectural Drafting Specimen",
+    "overview": "SchoolDay treats a personal operations console and a WebGIS / AI Agent engineering dossier as one continuous drafting sheet. Modeled on Wim Crouwel's modular type specimens (direction `crouwel-grid-specimen`, seed `7249d709`), every navigation tab, tool entry, and technical diagram uses crisp orthogonal geometry (`0px` radius) and `1px` structural borders floating over an exposed 24px / 96px architectural graph-paper canvas with generous inter-card gaps (`16px`–`24px`) and section breathing space (`36px`–`56px`). The surface toggles with a radial expanding View Transition between matte drafting paper in daylight and a calibrated night blueprint after dark.\n\nRejected conventions include dark-space aurora glassmorphism, blurred backdrops, rounded floating cards, gradient text, decorative eyebrows above headings, edge-to-edge wall-of-text grids, and fabricated live server telemetry. What earns color and contrast here is strictly functional: Electric Cobalt marks active navigation paths, primary actions, interactive spatial geometry, hover reveal hairlines, and the signature 45-degree diagonal slash.",
+    "keyCharacteristics": [
+      "Exposed 24px / 96px architectural graph-paper canvas with ambient pointer-reactive coordinate crosshairs and a live `GRID` visibility toggle (`data-grid=\"on\" | \"off\"`).",
+      "Open `1260px` drafting layout with real breathing room around modular cards (`16px`–`24px` gaps) instead of edge-to-edge 1px tables.",
+      "Single Electric Cobalt accent family (`#0057FF` / `#004EEB` in light mode; `#4C8BFF` / `#72A8FF` in dark mode) paired with crisp monochrome drafting inks.",
+      "Framed Swiss monogram lockup (`欧阳的项目与工具控制台`) with corner registration ticks and dot-matrix emblem on `/` paired with the modular `OUYANG /` wordmark on `/site/`, interactive hero spatial topology canvas (`#hero-canvas`) synced with service cards, interactive 3D wireframe coordinate globe, and radial theme-switch wipe."
+    ],
+    "rules": [
+      {
+        "name": "The Exposed Drafting Ground Rule",
+        "section": "colors",
+        "body": "Hero copy columns keep a transparent background so the underlying 24px / 96px coordinate grid remains directly visible behind the display headlines and `OUYANG /` wordmark rather than being washed out by an opaque veil."
+      },
+      {
+        "name": "The Honest Gate Semantics Rule",
+        "section": "colors",
+        "body": "Semantic greens, blues, and ambers are reserved strictly for real authentication boundary badges (`公开访问`, `邮箱 OTP`, `需登录`), never repurposed for decorative status lights or fabricated live uptime indicators."
+      },
+      {
+        "name": "The No-Kicker Rule",
+        "section": "typography",
+        "body": "Monospace metadata tags (`PROJECT 01`, `MODEL LAYER`, `2020.11 – 至今`) sit inline beside or directly beneath headings, never as floating eyebrows above them."
+      },
+      {
+        "name": "The Self-Hosted Type Rule",
+        "section": "typography",
+        "body": "Display, sans, and monospace WOFF2 assets load locally from `assets/fonts/` with zero external Google Fonts or CDN dependencies."
+      },
+      {
+        "name": "The Flat-Grid Depth Rule",
+        "section": "elevation",
+        "body": "Never apply `box-shadow` blur, elevation drop shadows, or `backdrop-filter` blur; separate adjacent modules strictly via 1px hairline seams or 1px CSS grid gaps revealing `--rule`."
+      }
+    ],
+    "dos": [
+      "Do preserve `border-radius: 0` globally across all containers, buttons, badges, inputs, and diagram frames.",
+      "Do keep `.hero-left` and `.site-hero-copy` backgrounds transparent so the 24px / 96px architectural drafting grid shows behind display specimens.",
+      "Do use `1px` solid rules (`--rule`, `--rule-strong`, `--rule-accent`) and surface shifts (`--surface` vs `--surface-alt`) to create hierarchy instead of shadows.",
+      "Do place monospace labels (`PROJECT 01`, `MODEL LAYER`, dates) beside or below headings, never above them.",
+      "Do keep all font assets, interactive scripts, and spatial vector diagrams self-contained with zero external CDN runtime dependencies."
+    ],
+    "donts": [
+      "Don't add `box-shadow` drop shadows, glassmorphism `backdrop-filter: blur(...)`, or glowing neon halos.",
+      "Don't place kickers or eyebrows above headings.",
+      "Don't apply linear gradients to structural dividers (such as `.about-timeline i`), headings, or decorative backgrounds; use solid `var(--rule-accent)` rules instead.",
+      "Don't render fake live telemetry, uptime percentages, or synthetic status dots for Cloudflare Access-protected backend services.",
+      "Don't leave unbacked dummy coordinate strings (such as static `X:00 / Y:00`) beside display typography; only show coordinates computed from live state (such as the canvas globe readout)."
+    ]
+  }
+}

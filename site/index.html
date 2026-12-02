@@ -1,18 +1,18 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="dark">
+<html lang="zh-CN" data-theme="light" data-grid="on">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>欧阳 | WebGIS 工程师 · AI Agent 实践者</title>
   <meta name="description" content="欧阳的个人简历与项目主页：6 年 WebGIS 与二三维地图工程经验，聚焦空间智能、前端工程与 AI Agent 落地。" />
   <meta name="robots" content="index,follow" />
-  <meta name="color-scheme" content="dark light" />
-  <meta name="theme-color" content="#05060f" media="(prefers-color-scheme: dark)" />
-  <meta name="theme-color" content="#eef2fb" media="(prefers-color-scheme: light)" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#F5F7FA" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0B0F17" media="(prefers-color-scheme: dark)" />
   <link rel="canonical" href="https://www.datelive.de5.net/site/" />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="SchoolDay" />
+  <meta property="og:site_name" content="欧阳 · 工作台" />
   <meta property="og:title" content="欧阳 | WebGIS 工程师 · AI Agent 实践者" />
   <meta property="og:description" content="6 年 WebGIS 与二三维地图工程经验，聚焦空间智能、前端工程与 AI Agent 落地。" />
   <meta property="og:url" content="https://www.datelive.de5.net/site/" />
@@ -21,594 +21,643 @@
   <meta name="twitter:title" content="欧阳 | WebGIS 工程师 · AI Agent 实践者" />
   <meta name="twitter:description" content="6 年 WebGIS 与二三维地图工程经验，聚焦空间智能、前端工程与 AI Agent 落地。" />
   <script>
-    // 在样式表生效前定好主题，避免浅色偏好用户看到深色首帧（key 与 main.js 的 THEME_KEY 一致）
     (function () {
+      var theme = 'light';
+      var grid = 'on';
       try {
-        var saved = localStorage.getItem('schoolday-theme');
-        var theme = saved === 'light' || saved === 'dark'
-          ? saved
-          : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
-        document.documentElement.setAttribute('data-theme', theme);
+        var savedTheme = localStorage.getItem('schoolday-theme');
+        theme = (savedTheme === 'light' || savedTheme === 'dark')
+          ? savedTheme
+          : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        var savedGrid = localStorage.getItem('schoolday-grid');
+        if (savedGrid === 'off' || savedGrid === 'on') grid = savedGrid;
       } catch (_) {}
-      // main.js 万一没跑起来（离线、被扩展拦截、部署时漏传），.reveal 会永久停在
-      // opacity:0：整页空白。这里兜底把内容显出来；main.js 正常启动会置 sdReady。
+      document.documentElement.setAttribute('data-theme', theme);
+      document.documentElement.setAttribute('data-grid', grid);
+      document.documentElement.classList.add('theme-init');
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          document.documentElement.classList.remove('theme-init');
+        });
+      });
       window.addEventListener('load', function () {
         setTimeout(function () {
           if (!document.documentElement.dataset.sdReady) {
             document.documentElement.classList.add('reveal-fallback');
           }
-        }, 1200);
+        }, 1000);
       });
     })();
   </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" media="print" onload="this.media='all'" />
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" /></noscript>
-  <link rel="stylesheet" href="./styles.css" />
-  <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
-  <script type="importmap">
-  {
-    "imports": {
-      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
-    }
-  }
-  </script>
+  <link rel="stylesheet" href="../assets/system.css?v=20261202b" />
+  <link rel="stylesheet" href="./styles.css?v=20261202b" />
+  <noscript><style>.reveal-block{opacity:1;transform:none}</style></noscript>
 </head>
 <body>
-  <div class="scroll-progress" aria-hidden="true"><i id="scroll-bar"></i></div>
+  <canvas class="ambient-grid-canvas" id="ambient-grid-canvas" style="position:fixed;inset:0;pointer-events:none;z-index:0;" aria-hidden="true"></canvas>
+  <div class="portal-progress" style="position:fixed;top:0;left:0;right:0;height:2px;pointer-events:none;z-index:60;" aria-hidden="true"><span id="portal-progress-bar"></span></div>
 
-  <div class="bg" aria-hidden="true">
-    <canvas id="fx-canvas"></canvas>
-    <div class="plx" data-plx="0.10"><div class="nebula nebula-a"></div></div>
-    <div class="plx" data-plx="0.16"><div class="nebula nebula-b"></div></div>
-    <div class="plx" data-plx="0.07"><div class="nebula nebula-c"></div></div>
-    <div class="grid-lines"></div>
-    <div class="scanline"></div>
-    <div class="noise"></div>
-  </div>
-  <div class="cursor-glow" aria-hidden="true"></div>
-  <div class="cursor-reticle" id="cursor-reticle" aria-hidden="true">
-    <svg class="reticle-svg" viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" aria-hidden="true">
-      <circle class="reticle-ring" cx="24" cy="24" r="15" pathLength="120" stroke-dasharray="34 86" stroke-width="1.4" stroke-linecap="round"/>
-      <path class="reticle-cross" d="M24 4v6M24 38v6M4 24h6M38 24h6" stroke-width="1.4" stroke-linecap="round"/>
-      <circle cx="24" cy="24" r="1.6" fill="currentColor" stroke="none"/>
-    </svg>
-    <span class="cursor-coords" id="cursor-coords"></span>
-  </div>
-  <header class="nav">
-    <a class="brand" href="#top">
-      <span class="brand-mark" aria-hidden="true"></span>
-      <span class="brand-text">欧阳</span>
-      <span class="brand-sub">SchoolDay</span>
-    </a>
-    <div class="nav-right">
-      <nav aria-label="主导航">
-        <span class="nav-pill" id="nav-pill" aria-hidden="true"></span>
-        <a href="#about">关于</a>
+  <header class="cw-header">
+    <div class="cw-header-inner">
+      <a class="cw-brand" href="../index.html" title="返回工具控制台主页">
+        <span>← 工作台</span>
+        <svg class="cw-slash cw-brand-slash" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M3 14L13 2"/>
+        </svg>
+        <span class="cw-brand-owner">欧阳</span>
+      </a>
+
+      <nav class="cw-nav" aria-label="简历板块导航">
+        <a class="is-active" href="#about">关于</a>
         <a href="#skills">能力</a>
         <a href="#experience">经历</a>
-        <a href="#ai">AI Agent</a>
+        <a href="#ai">AI 链路</a>
         <a href="#projects">项目</a>
         <a href="#contact">联系</a>
       </nav>
-      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="切换亮暗主题" title="切换主题">
-        <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="4"/>
-          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
-        </svg>
-        <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
-        </svg>
-      </button>
+
+      <div class="cw-controls">
+        <button class="cw-tool-btn" id="grid-toggle" type="button" aria-pressed="true" title="切换坐标底网 (G)">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+            <path d="M1 1h14v14H1zM6 1v14M11 1v14M1 6h14M1 11h14"/>
+          </svg>
+          <span id="grid-label">网格 ON</span>
+        </button>
+        <button class="cw-tool-btn" id="theme-toggle" type="button" aria-label="切换日间/夜间主题" title="切换主题 (T)">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" aria-hidden="true">
+            <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/>
+          </svg>
+          <span id="theme-label">日间</span>
+        </button>
+      </div>
     </div>
   </header>
 
-  <main id="top">
-    <section class="hero">
-      <div class="hero-copy" data-plx="-0.055">
-        <p class="eyebrow hero-identity reveal"><span class="pulse-dot"></span><strong>欧阳</strong><span class="identity-sep">/</span>WebGIS Engineer · AI Agent Builder</p>
-        <h1 class="hero-title">
-          <span class="line reveal" data-delay="60">
-            <span class="word">你好，</span>
-          </span>
-          <span class="line reveal" data-delay="120">
-            <span class="word">我是</span><span class="word gradient-text">欧阳</span>
-          </span>
-        </h1>
-        <p class="lead type-target reveal" data-delay="220" data-text="6 年 WebGIS 与二三维地图工程经验，做过平台、地籍、乡村规划与三维仿真；也把 LLM、Agent 编排与多模型基础设施接进真实研发流程。"></p>
-        <div class="meta-row reveal" data-delay="300">
-          <span class="chip">6 年+ 经验</span>
-          <span class="chip">Vue 3 / Cesium</span>
-          <span class="chip glow">AI Agent 工程化</span>
-          <span class="chip">苍穹数码</span>
+  <main class="site-shell" id="top">
+    <section class="site-hero" aria-label="个人简介首屏">
+      <div class="site-hero-copy reveal-item" style="--d: 0ms;">
+        <svg class="hero-wordmark" viewBox="-6 -8 344 78" fill="none" aria-hidden="true">
+          <g stroke="currentColor" stroke-width="10.5" stroke-linecap="square" stroke-linejoin="miter" class="glyph-draw-group" style="color: var(--ink);">
+            <!-- O -->
+            <path pathLength="100" d="M12,7 L30,7 L36,13 L36,49 L30,55 L12,55 L6,49 L6,13 Z"/>
+            <!-- U -->
+            <path pathLength="100" d="M54,6 L54,49 L60,55 L78,55 L84,49 L84,6"/>
+            <!-- Y -->
+            <path pathLength="100" d="M102,6 L102,24 L117,34 L132,24 L132,6 M117,34 L117,56"/>
+            <!-- A -->
+            <path pathLength="100" d="M150,56 L150,14 L157,7 L173,7 L180,14 L180,56 M150,36 L180,36"/>
+            <!-- N -->
+            <path pathLength="100" stroke-linejoin="bevel" d="M198,55 L198,7 L230,55 L230,7"/>
+            <!-- G -->
+            <path pathLength="100" d="M278,13 L272,7 L254,7 L248,13 L248,49 L254,55 L272,55 L278,49 L278,33 L264,33"/>
+          </g>
+          <path pathLength="100" class="glyph-draw-slash" d="M294,55 L324,7" stroke="currentColor" stroke-width="8" stroke-linecap="square" style="color: var(--accent-text);"/>
+        </svg>
+
+        <div class="site-hero-intro">
+          <h1 class="site-hero-title">你好，我是<span class="accent-word">欧阳</span></h1>
+          <div class="hero-role-bar">
+            <span>WebGIS 工程师</span>
+            <span class="role-sep" aria-hidden="true">/</span>
+            <span>AI Agent 实践者</span>
+            <span class="role-sep" aria-hidden="true">/</span>
+            <span>苍穹数码 · 2020.11 – 至今</span>
+          </div>
+          <p class="site-hero-lead">6 年二三维地图与空间平台架构经验，持续把 Cesium 三维仿真与 LLM / Agent 工作流落到真实交付。</p>
         </div>
-        <div class="actions reveal" data-delay="360">
-          <a class="btn primary magnetic" href="#projects">
-            <span class="btn-label">
-              <span>查看项目</span>
-              <span aria-hidden="true">↘</span>
-            </span>
-            <i class="btn-shine"></i>
+
+        <div class="hero-facts">
+          <div class="hero-fact">
+            <strong>6+ 年</strong>
+            <span>WebGIS 工程沉淀</span>
+          </div>
+          <div class="hero-fact">
+            <strong>4 大行业</strong>
+            <span>平台 / 地籍 / 规划 / 仿真</span>
+          </div>
+          <div class="hero-fact">
+            <strong>5 个项目</strong>
+            <span>完整架构与落地交付</span>
+          </div>
+        </div>
+
+        <div class="site-hero-actions">
+          <a class="cw-btn cw-btn--primary" href="#projects">
+            <span>查看代表项目</span>
+            <svg class="cw-slash" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M3 13L13 3"/>
+            </svg>
           </a>
-          <a class="btn ghost magnetic" href="#experience">
-            <span class="btn-label">
-              <span>工作经历</span>
-              <span aria-hidden="true">→</span>
-            </span>
+          <a class="cw-btn cw-btn--secondary" href="#experience">
+            <span>工作经历与成果</span>
+            <svg class="cw-slash" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M3 13L13 3"/>
+            </svg>
           </a>
         </div>
       </div>
 
-      <aside class="hero-globe reveal" data-delay="120">
-        <div class="globe-stage" id="globe-stage">
-          <div class="radar-sweep" aria-hidden="true"></div>
-          <canvas id="globe-canvas" role="img" aria-label="交互式三维地球：可拖拽旋转，点击后可用滚轮缩放"></canvas>
-          <div class="globe-hud" aria-hidden="true">
-            <svg viewBox="0 0 100 100" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1.5">
-              <path vector-effect="non-scaling-stroke" d="M1 12 V3 a2 2 0 0 1 2-2 h9"/>
-              <path vector-effect="non-scaling-stroke" d="M99 12 V3 a2 2 0 0 0-2-2 h-9"/>
-              <path vector-effect="non-scaling-stroke" d="M99 88 V97 a2 2 0 0 1-2 2 h-9"/>
-              <path vector-effect="non-scaling-stroke" d="M1 88 V97 a2 2 0 0 0 2 2 h9"/>
-            </svg>
-          </div>
-          <span class="hud-sat" id="hud-sat" aria-hidden="true">SAT 12 · Z 4.6</span>
-          <div class="globe-atmosphere" aria-hidden="true"></div>
-          <div class="globe-stats">
-            <div class="stat"><strong data-count="6" data-suffix="+">0</strong><span>年 WebGIS 经验</span></div>
-            <div class="stat"><strong data-count="4">0</strong><span>大行业场景</span></div>
-            <div class="stat"><strong data-count="5">0</strong><span>个代表项目</span></div>
-          </div>
-          <div class="globe-caption">
-            <span class="globe-live"><i></i>Live Globe</span>
-            <span class="globe-hint">
-              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Z"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>
-              拖拽旋转 · 点击后可滚轮缩放
-            </span>
+      <aside class="site-hero-globe reveal-item" style="--d: 90ms;" aria-label="交互式坐标地球">
+        <div class="globe-topbar">
+          <span class="globe-coords" id="globe-coords">30.7°N · 104.1°E · Z 1.00×</span>
+          <div class="globe-ctrl-group">
+            <button class="globe-ctrl-btn" id="globe-spin" type="button" aria-pressed="true">旋转 ON</button>
+            <button class="globe-ctrl-btn" id="globe-reset" type="button">重置</button>
           </div>
         </div>
-        <div class="floating-tags" data-plx="0.08" aria-hidden="true">
-          <span>Cesium</span><span>Vue 3</span><span>3D Tiles</span><span>LLM</span><span>Agent</span>
+
+        <div class="globe-stage cw-dots" id="globe-stage">
+          <div class="globe-ticks" aria-hidden="true"></div>
+          <canvas id="globe-canvas" role="img" aria-label="交互式网格矢量地球：支持拖拽旋转，点击画布后可用滚轮缩放"></canvas>
+        </div>
+
+        <div class="globe-foot">
+          <span id="globe-hint">拖拽旋转 · 点击后滚轮缩放 · 悬停站点高亮</span>
+          <div class="globe-foot-tags" aria-hidden="true">
+            <span>Cesium</span>
+            <span>3D Tiles</span>
+            <span>Vue 3</span>
+            <span>Agent</span>
+          </div>
         </div>
       </aside>
-      <div class="scroll-cue reveal" data-delay="500" aria-hidden="true">
-        <span>SCROLL</span>
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
-      </div>
     </section>
 
-    <div class="marquee" id="marquee" aria-hidden="true">
-      <div class="marquee-track" id="marquee-track">
-        <div class="marquee-chunk">
-          <span class="mq-o">WebGIS</span><i class="mq-sep">◆</i>
-          <span class="mq-s">Cesium</span><i class="mq-sep">◆</i>
-          <span class="mq-o">3D Tiles</span><i class="mq-sep">◆</i>
-          <span class="mq-s">Vue 3</span><i class="mq-sep">◆</i>
-          <span class="mq-o">AI Agent</span><i class="mq-sep">◆</i>
-          <span class="mq-s">LLM Gateway</span><i class="mq-sep">◆</i>
-          <span class="mq-o">Tool Calling</span><i class="mq-sep">◆</i>
-          <span class="mq-s">Multi-Agent</span><i class="mq-sep">◆</i>
-        </div>
-        <div class="marquee-chunk">
-          <span class="mq-o">WebGIS</span><i class="mq-sep">◆</i>
-          <span class="mq-s">Cesium</span><i class="mq-sep">◆</i>
-          <span class="mq-o">3D Tiles</span><i class="mq-sep">◆</i>
-          <span class="mq-s">Vue 3</span><i class="mq-sep">◆</i>
-          <span class="mq-o">AI Agent</span><i class="mq-sep">◆</i>
-          <span class="mq-s">LLM Gateway</span><i class="mq-sep">◆</i>
-          <span class="mq-o">Tool Calling</span><i class="mq-sep">◆</i>
-          <span class="mq-s">Multi-Agent</span><i class="mq-sep">◆</i>
-        </div>
+    <section class="site-section reveal-block" id="about" aria-labelledby="about-heading">
+      <div class="section-header">
+        <h2 id="about-heading">关于</h2>
+        <p>把地图引擎、业务理解与 AI 工程化，放在同一张工程图纸上。</p>
       </div>
-    </div>
 
-    <section class="section reveal" id="about">
-      <div class="section-head">
-        <span class="section-mark" aria-hidden="true"></span>
-        <div class="section-head-main">
-          <h2>关于</h2>
-          <p class="section-sub">把地图引擎、业务理解与 AI 工程化，放在同一张桌上。</p>
-        </div>
-      </div>
-      <div class="about-layout">
-        <div class="about-statement">
-          <p class="about-kicker">Six years, one through-line</p>
-          <h3>6 年持续做一件事：把复杂的空间数据，变成业务真正用得上的产品。</h3>
-          <p>从国家空间基础平台到地籍、自然资源、水利与乡村规划，我负责的不只是地图组件，还包括需求拆解、技术选型、核心模块、性能优化与上线维护。现在，我把同样的工程方法带到 AI Agent：让模型、工具、知识与校验流程真正串起来，而不是停在 Demo。</p>
+      <div class="about-grid">
+        <div class="about-statement cw-card-hover">
+          <div>
+            <h3>6 年持续做一件事：把复杂的空间数据，变成业务真正用得上的产品。</h3>
+            <p>从国家空间基础平台到地籍、自然资源、水利与乡村规划，我负责的不只是地图组件，还涵盖需求拆解、技术选型、性能优化与上线维护；现在也将同样的工程方法带入 AI Agent 工作流。</p>
+          </div>
           <div class="about-timeline" aria-label="职业时间线">
-            <span>2020.03</span>
-            <i></i>
+            <span>2020.11</span>
+            <i aria-hidden="true"></i>
             <span>NOW</span>
           </div>
         </div>
+
         <div class="about-pillars">
-          <article class="pillar">
-            <span class="pillar-no">01</span>
+          <article class="pillar-row cw-card-hover">
+            <span class="pillar-tag">GIS</span>
             <div>
               <h4>空间思维</h4>
-              <p>懂坐标系、图层、服务与渲染，也懂业务字段、审批流程与现场使用。</p>
+              <p>兼顾坐标系、图层渲染与审批业务字段、现场使用场景。</p>
             </div>
           </article>
-          <article class="pillar">
-            <span class="pillar-no">02</span>
+          <article class="pillar-row cw-card-hover">
+            <span class="pillar-tag">BUILD</span>
             <div>
               <h4>工程交付</h4>
-              <p>能从 0 到 1 搭模块，也能在存量项目里做性能、稳定性与体验治理。</p>
+              <p>从 0 到 1 搭建地图 SDK，也负责存量系统的 WebGL 性能与稳定性治理。</p>
             </div>
           </article>
-          <article class="pillar">
-            <span class="pillar-no">03</span>
+          <article class="pillar-row cw-card-hover">
+            <span class="pillar-tag">AGENT</span>
             <div>
               <h4>AI 原生</h4>
-              <p>用 LLM、工具调用与 Agent 工作流，重构研发效率和产品交互方式。</p>
+              <p>串联多模型网关、工具调用与自动化校验闭环，提升研发交付效率。</p>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="section reveal" id="skills">
-      <div class="section-head">
-        <span class="section-mark" aria-hidden="true"></span>
-        <div class="section-head-main">
-          <h2>能力结构</h2>
-          <p class="section-sub">三条能力线，覆盖从空间数据到智能交互的完整链路。</p>
-        </div>
+    <section class="site-section reveal-block" id="skills" aria-labelledby="skills-heading">
+      <div class="section-header">
+        <h2 id="skills-heading">能力结构</h2>
+        <p>三条能力线，覆盖从空间数据渲染到智能交互的完整链路。</p>
       </div>
 
-      <div class="capability-grid">
-        <article class="capability-card capability-spatial">
-          <div class="capability-top">
-            <span class="capability-no">01</span>
-            <span class="capability-tag">Spatial Intelligence</span>
+      <div class="skills-grid">
+        <article class="skill-panel skill-spatial cw-card-hover">
+          <div class="skill-panel-head">
+            <h3>二三维 GIS 全链路</h3>
+            <span class="skill-domain-code">SPATIAL INTELLIGENCE</span>
           </div>
-          <h3>二三维 GIS 全链路</h3>
-          <p class="capability-lead">从数据服务到地图交互，再到性能与交付。</p>
-          <ul class="capability-list">
-            <li>Cesium / Leaflet / Mapbox GL / ArcGIS API</li>
-            <li>3D Tiles / I3S / 地形 / 影像 / 矢量瓦片</li>
-            <li>空间查询、标绘、测量、通视、坡向、可视域</li>
-            <li>GeoServer / PostGIS / KQGIS / OGC 服务</li>
+          <p class="skill-lead">覆盖二三维一体化引擎、空间分析与海量数据渲染调度。</p>
+          <ul class="skill-bullets">
+            <li>Cesium / Leaflet / Mapbox GL / ArcGIS</li>
+            <li>3D Tiles / I3S / 地形 / 矢量瓦片</li>
+            <li>标绘 / 测量 / 通视 / 坡向 / 可视域</li>
+            <li>GeoServer / PostGIS / KQGIS / OGC</li>
             <li>点聚合 / LOD / 视野裁剪 / 渲染调度</li>
             <li>二三维一体化与地图 SDK 设计</li>
           </ul>
-          <div class="stack">
+          <div class="stack-row">
             <span>Cesium</span><span>Leaflet</span><span>3D Tiles</span><span>PostGIS</span><span>GeoServer</span>
           </div>
         </article>
 
-        <article class="capability-card capability-frontend">
-          <div class="capability-top">
-            <span class="capability-no">02</span>
-            <span class="capability-tag">Frontend Engineering</span>
+        <article class="skill-panel skill-frontend cw-card-hover">
+          <div class="skill-panel-head">
+            <h3>前端工程与产品化</h3>
+            <span class="skill-domain-code">FRONTEND ENGINEERING</span>
           </div>
-          <h3>前端工程与产品化</h3>
-          <p class="capability-lead">把复杂交互做成稳定、可维护、可复用的工程资产。</p>
-          <ul class="capability-list capability-list-single">
+          <p class="skill-lead">把复杂空间交互沉淀为稳定、可复用的工程资产。</p>
+          <ul class="skill-bullets skill-bullets--single">
             <li>Vue 2 / Vue 3 / TypeScript / Vite / Webpack</li>
             <li>组件库、地图 SDK 与统一 API 设计</li>
-            <li>性能优化、资源释放与 WebGL 稳定性治理</li>
-            <li>ECharts 数据可视化与复杂地图交互</li>
-            <li>需求评审、技术方案、文档与上线维护</li>
+            <li>WebGL 内存释放与大场景帧率优化</li>
+            <li>ECharts 数据可视化与联动交互</li>
+            <li>需求评审、方案设计与上线运维</li>
           </ul>
-          <div class="stack">
+          <div class="stack-row">
             <span>Vue 3</span><span>TypeScript</span><span>Vite</span><span>ECharts</span><span>WebGL</span>
           </div>
         </article>
 
-        <article class="capability-card capability-ai">
-          <div class="capability-top">
-            <span class="capability-no">03</span>
-            <span class="capability-tag">AI Agent Engineering</span>
-          </div>
-          <div class="capability-ai-copy">
+        <article class="skill-panel skill-ai cw-card-hover">
+          <div class="skill-panel-head">
             <h3>AI Agent 工程化</h3>
-            <p class="capability-lead">不只调 API，而是把模型能力做成可运行、可观测、可复用的系统。</p>
+            <span class="skill-domain-code">AI AGENT ENGINEERING</span>
           </div>
-          <div class="ai-mini-grid">
-            <div class="ai-mini">
-              <span>Model</span>
+          <p class="skill-lead">将模型能力拆解为可路由、可编排、可验证的工程系统。</p>
+          <div class="ai-subgrid">
+            <div class="ai-subcell">
               <h4>模型接入</h4>
-              <p>多上游 LLM 网关、渠道与密钥治理、额度与成本统计、多模型路由。</p>
+              <span>MODEL</span>
+              <p>多上游 LLM 网关、密钥治理、额度与成本统计。</p>
             </div>
-            <div class="ai-mini">
-              <span>Orchestration</span>
+            <div class="ai-subcell">
               <h4>Agent 编排</h4>
-              <p>任务拆解、工具调用、长任务断点续跑、多 Agent 协作与结果汇总。</p>
+              <span>ORCHESTRATION</span>
+              <p>任务拆解、工具调用、断点续跑与多 Agent 协作。</p>
             </div>
-            <div class="ai-mini">
-              <span>Context</span>
+            <div class="ai-subcell">
               <h4>上下文工程</h4>
-              <p>Prompt、结构化输出、知识注入、上下文压缩与工具描述设计。</p>
+              <span>CONTEXT</span>
+              <p>系统提示、工具 Schema、结构化输出与状态管理。</p>
             </div>
-            <div class="ai-mini">
-              <span>Quality</span>
+            <div class="ai-subcell">
               <h4>质量闭环</h4>
-              <p>自动校验、回归测试、日志与可观测性、成本与延迟的工程权衡。</p>
+              <span>QUALITY</span>
+              <p>自动校验、浏览器端到端验证与可观测日志。</p>
             </div>
           </div>
-          <div class="stack">
-            <span>LLM Gateway</span><span>Function Calling</span><span>MCP</span><span>Multi-Agent</span><span>Evals</span>
+          <div class="stack-row">
+            <span>Claude Code</span><span>Cursor</span><span>MCP</span><span>Tool Calling</span><span>New API</span><span>CLIProxyAPI</span>
           </div>
         </article>
       </div>
     </section>
 
-    <section class="section reveal" id="experience">
-      <div class="section-head">
-        <span class="section-mark" aria-hidden="true"></span>
-        <div class="section-head-main">
-          <h2>工作经历</h2>
-          <p class="section-sub">从地图模块开发，到平台核心能力建设，再到 AI 辅助研发。</p>
-        </div>
+    <section class="site-section reveal-block" id="experience" aria-labelledby="experience-heading">
+      <div class="section-header">
+        <h2 id="experience-heading">工作经历</h2>
+        <p>从单点地图模块到平台级 SDK，再到跨行业与三维仿真交付。</p>
       </div>
 
-      <div class="experience-layout">
-        <aside class="exp-side">
-          <p class="exp-date">2020.03 – 至今</p>
+      <div class="exp-layout">
+        <aside class="exp-company cw-card-hover">
           <h3>苍穹数码</h3>
-          <p class="exp-role">WebGIS 研发工程师</p>
-          <div class="exp-meta">
-            <span>6 年+</span>
-            <span>平台研发</span>
-            <span>行业交付</span>
-          </div>
-          <p class="exp-side-note">长期负责二三维 GIS 的关键模块、复杂项目落地与前端性能治理。</p>
+          <span class="exp-period">2020.11 – 至今</span>
+          <p class="exp-role">WebGIS / 前端开发工程师</p>
+          <p class="exp-scope-note">主导或核心参与平台型 SDK、自然资源一张图、乡村空间治理与三维地理仿真系统的前端架构与交付。</p>
         </aside>
 
-        <div class="exp-main">
-          <p class="exp-lead">从单点功能到平台能力，再到跨行业项目交付，持续把“地图能用”推进到“业务好用”。</p>
-          <div class="exp-achievements">
-            <article class="exp-item">
-              <span class="exp-no">01</span>
-              <h4>平台化</h4>
-              <p>参与国家空间基础平台前端架构，沉淀图层控制、标绘编辑、空间查询、测量、裁剪叠加、轨迹回放等通用能力，形成可复用地图 SDK。</p>
-            </article>
-            <article class="exp-item">
-              <span class="exp-no">02</span>
-              <h4>行业交付</h4>
-              <p>参与地籍、自然资源、水利、乡村规划等项目，负责地图核心模块，覆盖需求拆解、方案设计、核心实现与上线维护的完整周期。</p>
-            </article>
-            <article class="exp-item">
-              <span class="exp-no">03</span>
-              <h4>性能治理</h4>
-              <p>针对海量点位、宗地与矢量数据，使用点聚合、LOD、矢量瓦片、视野裁剪、异步加载与请求防抖，保障复杂场景的流畅度。</p>
-            </article>
-            <article class="exp-item">
-              <span class="exp-no">04</span>
-              <h4>三维扩展</h4>
-              <p>基于 Cesium、3D Tiles 与地形服务完成三维场景搭建、空间分析与仿真交互，把二三维一体化能力落到实际项目。</p>
-            </article>
-            <article class="exp-item exp-item-wide">
-              <span class="exp-no">05</span>
-              <h4>AI 研发</h4>
-              <p>把 Claude Code、Cursor 与 Agent 工作流引入日常研发，用多模型网关统一管理模型、额度与成本，探索需求拆解、编码、校验与文档生成的 AI 闭环。</p>
-            </article>
-          </div>
+        <div class="exp-matrix">
+          <article class="exp-cell cw-card-hover">
+            <h4>平台化</h4>
+            <p>沉淀图层控制、标绘编辑、空间查询、测量、裁剪叠加、轨迹回放等通用能力，形成可复用地图 SDK。</p>
+          </article>
+          <article class="exp-cell cw-card-hover">
+            <h4>行业交付</h4>
+            <p>深耕地籍、自然资源、水利、乡村规划项目，负责从需求拆解、方案设计到上线维护的完整周期。</p>
+          </article>
+          <article class="exp-cell cw-card-hover">
+            <h4>性能治理</h4>
+            <p>利用点聚合、LOD、矢量瓦片、视野裁剪与异步防抖，保障万级宗地与海量点位场景的流畅渲染。</p>
+          </article>
+          <article class="exp-cell cw-card-hover">
+            <h4>三维扩展</h4>
+            <p>基于 Cesium、3D Tiles 与地形服务落地三维场景搭建、通视可视域分析及仿真交互。</p>
+          </article>
+          <article class="exp-cell exp-cell--wide cw-card-hover">
+            <h4>AI 研发闭环</h4>
+            <p>将 Claude Code、Cursor 与 Agent 工作流引入研发，配合多模型网关统一治理模型、额度与成本，实现需求拆解、编码与校验自动化。</p>
+          </article>
         </div>
       </div>
     </section>
 
-    <section class="section reveal" id="ai">
-      <div class="ai-panel">
-        <div class="ai-panel-head">
-          <div>
-            <p class="ai-kicker">AI Agent Engineering</p>
-            <h2>AI 不是装饰项，<br />是一条新的工程链路。</h2>
-          </div>
-          <p>我把 AI Agent 拆成四层来落地：模型可治理、任务可编排、上下文可控、结果可验证。这样它才能从“会聊天”变成“能交付”。</p>
-        </div>
+    <section class="site-section reveal-block" id="ai" aria-labelledby="ai-heading">
+      <div class="section-header">
+        <h2 id="ai-heading">AI 工程链路</h2>
+        <p>拆分为四层工程能力：模型可治理、任务可编排、上下文可控、结果可验证。</p>
+      </div>
 
-        <div class="ai-pipeline">
-          <article class="ai-step">
-            <span class="ai-step-no">01</span>
-            <p class="ai-step-label">MODEL LAYER</p>
+      <div class="ai-pipeline">
+        <article class="ai-stage cw-card-hover">
+          <div class="ai-stage-top">
             <h3>模型层</h3>
-            <p>多模型接入、路由与配额管理；统一密钥、Token、成本和可用性视图。</p>
-            <div class="ai-step-tags"><span>New API</span><span>CLIProxyAPI</span></div>
-          </article>
-          <article class="ai-step">
-            <span class="ai-step-no">02</span>
-            <p class="ai-step-label">ORCHESTRATION</p>
+            <span class="ai-stage-step">01</span>
+          </div>
+          <span class="ai-stage-label">MODEL LAYER</span>
+          <p>多模型接入、路由与配额管理；统一密钥、Token 与成本统计视图。</p>
+          <div class="stack-row"><span>New API</span><span>CLIProxyAPI</span></div>
+        </article>
+
+        <article class="ai-stage cw-card-hover">
+          <div class="ai-stage-top">
             <h3>编排层</h3>
-            <p>把任务拆成可执行步骤，调度工具、子 Agent 与长任务，支持断点续跑。</p>
-            <div class="ai-step-tags"><span>Tool Calling</span><span>Multi-Agent</span></div>
-          </article>
-          <article class="ai-step">
-            <span class="ai-step-no">03</span>
-            <p class="ai-step-label">CONTEXT LAYER</p>
+            <span class="ai-stage-step">02</span>
+          </div>
+          <span class="ai-stage-label">ORCHESTRATION</span>
+          <p>任务拆解与工具调度，支持子 Agent 分工协作与长任务断点续跑。</p>
+          <div class="stack-row"><span>Tool Calling</span><span>Multi-Agent</span></div>
+        </article>
+
+        <article class="ai-stage cw-card-hover">
+          <div class="ai-stage-top">
             <h3>上下文层</h3>
-            <p>设计 Prompt、工具描述、结构化输出与知识注入，让模型在边界内工作。</p>
-            <div class="ai-step-tags"><span>Prompt</span><span>MCP</span></div>
-          </article>
-          <article class="ai-step">
-            <span class="ai-step-no">04</span>
-            <p class="ai-step-label">QUALITY LAYER</p>
+            <span class="ai-stage-step">03</span>
+          </div>
+          <span class="ai-stage-label">CONTEXT LAYER</span>
+          <p>设计规范提示、工具 Schema 与结构化输出，确保执行严格落在边界内。</p>
+          <div class="stack-row"><span>Prompt</span><span>MCP</span></div>
+        </article>
+
+        <article class="ai-stage cw-card-hover">
+          <div class="ai-stage-top">
             <h3>质量层</h3>
-            <p>用自动校验、回归、日志与评测闭环，持续观察准确率、延迟和成本。</p>
-            <div class="ai-step-tags"><span>Evals</span><span>Observability</span></div>
-          </article>
-        </div>
+            <span class="ai-stage-step">04</span>
+          </div>
+          <span class="ai-stage-label">QUALITY LAYER</span>
+          <p>自动语法检测、浏览器真实巡检、回归校验与可观测复盘。</p>
+          <div class="stack-row"><span>Evals</span><span>Observability</span></div>
+        </article>
       </div>
     </section>
 
-    <section class="section reveal" id="projects">
-      <div class="section-head">
-        <span class="section-mark" aria-hidden="true"></span>
-        <div class="section-head-main">
-          <h2>项目经验</h2>
-          <p class="section-sub">五个项目，覆盖空间平台、行业应用、三维仿真与 AI 基础设施。</p>
+    <section class="site-section reveal-block" id="projects" aria-labelledby="projects-heading">
+      <div class="section-header">
+        <div>
+          <h2 id="projects-heading">项目经验</h2>
+          <p class="section-sub">五个代表项目，覆盖空间平台、行业一张图、三维仿真与 AI 基础设施。</p>
+        </div>
+        <div class="project-filter-group" role="group" aria-label="按类别筛选项目">
+          <button class="project-filter-btn is-active" type="button" data-proj-filter="all" aria-pressed="true">全部 05</button>
+          <button class="project-filter-btn" type="button" data-proj-filter="gis" aria-pressed="false">WebGIS 03</button>
+          <button class="project-filter-btn" type="button" data-proj-filter="sim" aria-pressed="false">三维仿真 01</button>
+          <button class="project-filter-btn" type="button" data-proj-filter="ai" aria-pressed="false">AI 01</button>
         </div>
       </div>
 
-      <div class="project-list">
-        <article class="project-featured">
+      <div class="projects-stack">
+        <!-- Project 1 -->
+        <article class="project-row cw-card-hover" data-proj-cat="gis">
           <div class="project-copy">
-            <div class="project-meta"><span>01</span><span>Platform / SDK</span></div>
             <h3>国家空间基础平台</h3>
+            <div class="project-tag-line">
+              <span>PROJECT 01</span>
+              <span>PLATFORM / SDK</span>
+            </div>
             <p class="project-summary">二三维一体化地图底座，支撑多条行业业务线快速接入。</p>
             <ul>
-              <li>负责前端架构与核心地图模块，搭建可复用的二三维组件库与统一 API。</li>
-              <li>封装图层控制、标绘编辑、空间查询、测量、裁剪叠加、轨迹回放、弹窗联动等 7 类核心能力。</li>
-              <li>通过点聚合、LOD、视野裁剪、异步加载与请求防抖，优化海量矢量数据渲染。</li>
+              <li>搭建可复用二三维组件库与统一 API，封装图层、标绘、查询、测量、裁剪、轨迹、联动 7 类能力。</li>
+              <li>通过点聚合、LOD、视野裁剪、异步加载与防抖优化海量矢量渲染性能。</li>
             </ul>
-            <div class="stack"><span>Vue 3</span><span>Leaflet</span><span>Cesium</span><span>Element Plus</span><span>KQGIS</span></div>
-          </div>
-          <div class="project-visual visual-platform" aria-hidden="true">
-            <div class="visual-topline"><span>2D / 3D SDK</span><span>LAYERS 12</span><span>FPS 60</span></div>
-            <div class="platform-stack">
-              <i class="platform-layer layer-1"></i>
-              <i class="platform-layer layer-2"></i>
-              <i class="platform-layer layer-3"></i>
-              <b class="platform-node n1"></b><b class="platform-node n2"></b><b class="platform-node n3"></b>
+            <div class="stack-row">
+              <span>Vue 3</span><span>Leaflet</span><span>Cesium</span><span>Element Plus</span><span>KQGIS</span>
             </div>
-            <div class="visual-caption"><span>图层</span><span>标绘</span><span>查询</span><span>分析</span><span>渲染</span></div>
+          </div>
+
+          <div class="project-diagram" aria-hidden="true">
+            <div class="diagram-head">
+              <span>2D / 3D SDK ARCHITECTURE</span>
+              <span>7 MODULES</span>
+            </div>
+            <div class="diagram-canvas cw-dots">
+              <svg viewBox="0 0 360 180" fill="none">
+                <polygon points="70,136 180,104 290,136 180,168" fill="var(--surface)" stroke="var(--rule-strong)" stroke-width="1.4"/>
+                <polygon points="70,104 180,72 290,104 180,136" fill="var(--surface-alt)" stroke="var(--accent-text)" stroke-width="1.5"/>
+                <polygon points="70,72 180,40 290,72 180,104" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>
+                <path class="svg-flow-dash" d="M180,40 L180,168 M125,56 L125,152 M235,56 L235,152" stroke="var(--accent-text)" stroke-width="1" stroke-dasharray="3 3"/>
+                <rect class="svg-beacon" x="176" y="68" width="8" height="8" fill="#0057FF"/>
+                <rect x="121" y="84" width="6" height="6" fill="var(--ink)"/>
+                <rect x="231" y="84" width="6" height="6" fill="var(--ink)"/>
+                <text x="16" y="24" fill="var(--accent-text)" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">UNIFIED API LAYER</text>
+                <text x="16" y="168" fill="var(--ink-muted)" font-family="JetBrains Mono, monospace" font-size="9">LOD · CLUSTER · CULLING</text>
+              </svg>
+            </div>
+            <div class="diagram-foot">
+              <span>图层 · 标绘 · 查询 · 测量</span>
+              <span>裁剪 · 轨迹 · 联动</span>
+            </div>
           </div>
         </article>
 
-        <div class="project-grid">
-          <article class="project-card">
-            <div class="project-visual visual-cadastral" aria-hidden="true">
-              <div class="cadastral-grid"></div>
-              <div class="parcel p-a"></div>
-              <div class="parcel p-b"></div>
-              <div class="parcel p-c"></div>
-              <div class="parcel p-d"></div>
-              <span class="parcel-label">宗地 A-021</span>
-              <span class="parcel-pin"></span>
+        <!-- Projects 2 & 3 -->
+        <div class="projects-duo" id="projects-duo">
+          <article class="project-col cw-card-hover" data-proj-cat="gis">
+            <div class="project-diagram" aria-hidden="true">
+              <div class="diagram-head">
+                <span>CADASTRAL PARCEL TOPOLOGY</span>
+                <span>宗地 A-021</span>
+              </div>
+              <div class="diagram-canvas">
+                <svg viewBox="0 0 320 165" fill="none">
+                  <path d="M40 20v125M100 20v125M160 20v125M220 20v125M280 20v125M20 45h280M20 85h280M20 125h280" stroke="var(--rule)" stroke-width="1"/>
+                  <polygon points="48,38 142,32 155,90 58,98" fill="var(--surface-alt)" stroke="var(--ink)" stroke-width="1.4"/>
+                  <polygon points="155,44 264,34 274,104 164,108" fill="color-mix(in srgb, var(--accent) 14%, var(--surface))" stroke="var(--accent-text)" stroke-width="1.8"/>
+                  <polygon points="62,106 168,112 240,146 52,144" fill="var(--surface-alt)" stroke="var(--ink)" stroke-width="1.4"/>
+                  <rect class="svg-beacon" x="208" y="66" width="8" height="8" fill="#0057FF"/>
+                  <rect x="151" y="40" width="6" height="6" fill="var(--ink)"/>
+                  <rect x="260" y="30" width="6" height="6" fill="var(--ink)"/>
+                  <rect x="270" y="100" width="6" height="6" fill="var(--ink)"/>
+                  <text x="166" y="74" fill="var(--accent-text)" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">A-021</text>
+                </svg>
+              </div>
             </div>
             <div class="project-copy">
-              <div class="project-meta"><span>02</span><span>自然资源 / 不动产</span></div>
               <h3>地籍管理信息系统 · 一张图</h3>
-              <p class="project-summary">宗地、权属、界址与历史变更，在一张图上说清楚。</p>
+              <div class="project-tag-line">
+                <span>PROJECT 02</span>
+                <span>自然资源 / 不动产</span>
+              </div>
+              <p class="project-summary">宗地、权属、界址与历史变更一图集成管理。</p>
               <ul>
-                <li>实现宗地、权属、界址点、地籍区等空间数据展示与查询。</li>
-                <li>完成宗地定位、界址标注、专题图、历史回溯与变更痕迹可视化。</li>
+                <li>实现宗地定位、界址标注、专题图、历史回溯与变更痕迹可视化。</li>
                 <li>封装界址测量、宗地框选、批量筛选、截图导出与打印出图工具。</li>
               </ul>
-              <div class="stack"><span>Vue 3</span><span>Leaflet</span><span>Cesium</span><span>KQGIS</span></div>
+              <div class="stack-row"><span>Vue 3</span><span>Leaflet</span><span>Cesium</span><span>KQGIS</span></div>
             </div>
           </article>
 
-          <article class="project-card">
-            <div class="project-visual visual-rural" aria-hidden="true">
-              <div class="rural-sky"></div>
-              <div class="rural-zone zone-a"><span>生态保护红线</span></div>
-              <div class="rural-zone zone-b"><span>永久基本农田</span></div>
-              <div class="rural-zone zone-c"><span>村庄建设边界</span></div>
-              <div class="rural-route"></div>
-              <div class="rural-stat"><strong>10k+</strong><span>亩级数据</span></div>
+          <article class="project-col cw-card-hover" data-proj-cat="gis">
+            <div class="project-diagram" aria-hidden="true">
+              <div class="diagram-head">
+                <span>CONTROL LINES &amp; ZONING</span>
+                <span>10k+ 亩级数据</span>
+              </div>
+              <div class="diagram-canvas">
+                <svg viewBox="0 0 320 165" fill="none">
+                  <rect class="svg-flow-dash" x="24" y="22" width="128" height="58" stroke="#059669" stroke-width="1.5" stroke-dasharray="4 3"/>
+                  <rect x="166" y="28" width="130" height="72" fill="color-mix(in srgb, var(--accent) 10%, var(--surface))" stroke="var(--accent-text)" stroke-width="1.5"/>
+                  <rect x="44" y="92" width="152" height="50" stroke="var(--ink)" stroke-width="1.5"/>
+                  <path d="M24 134 L112 86 L210 100 L294 50" stroke="#0057FF" stroke-width="2.2"/>
+                  <rect class="svg-beacon" x="108" y="82" width="8" height="8" fill="#0057FF"/>
+                  <rect class="svg-beacon" x="206" y="96" width="8" height="8" fill="#0057FF"/>
+                  <text x="32" y="38" fill="var(--gate-open-ink)" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700">生态保护红线</text>
+                  <text x="174" y="44" fill="var(--accent-text)" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700">永久基本农田</text>
+                  <text x="52" y="132" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700">村庄建设边界</text>
+                </svg>
+              </div>
             </div>
             <div class="project-copy">
-              <div class="project-meta"><span>03</span><span>乡村规划 / 空间治理</span></div>
               <h3>成都乡村规划项目</h3>
-              <p class="project-summary">把控制线、产业、公服与万亩级农田，放进同一个规划视图。</p>
+              <div class="project-tag-line">
+                <span>PROJECT 03</span>
+                <span>乡村规划 / 空间治理</span>
+              </div>
+              <p class="project-summary">控制线、产业林盘与万亩农田同屏对比规划视图。</p>
               <ul>
-                <li>搭建村级 / 镇级片区、振兴走廊、林盘、农田、宅基地等空间可视化底座。</li>
-                <li>支持生态保护红线、永久基本农田、村庄建设边界叠加、透明度调节与方案对比。</li>
-                <li>通过矢量瓦片、LOD、视野裁剪与聚合，保障万亩级数据流畅展示。</li>
+                <li>支持生态保护红线、永久基本农田、村庄边界叠加与方案对比。</li>
+                <li>采用矢量瓦片、LOD、视野裁剪与点聚合保障万亩级数据流畅交互。</li>
               </ul>
-              <div class="stack"><span>Vue 3</span><span>Vite</span><span>Leaflet</span><span>GeoServer</span><span>PostGIS</span></div>
+              <div class="stack-row"><span>Vue 3</span><span>Vite</span><span>Leaflet</span><span>GeoServer</span><span>PostGIS</span></div>
             </div>
           </article>
         </div>
 
-        <article class="project-featured project-featured-sim">
-          <div class="project-visual visual-simulation" aria-hidden="true">
-            <div class="sim-sky"></div>
-            <div class="sim-terrain">
-              <i class="contour c1"></i><i class="contour c2"></i><i class="contour c3"></i>
-              <span class="sim-route"></span>
-              <span class="sim-point sp1"></span><span class="sim-point sp2"></span>
+        <!-- Project 4: 3D Simulation -->
+        <article class="project-row project-row--reverse cw-card-hover" data-proj-cat="sim">
+          <div class="project-diagram" aria-hidden="true">
+            <div class="diagram-head">
+              <span>3D TILES · TERRAIN PROFILE</span>
+              <span>5 SUBSYSTEMS</span>
             </div>
-            <div class="sim-hud">
-              <span>3D TILES</span><span>TERRAIN</span><span>LIVE</span>
+            <div class="diagram-canvas cw-dots">
+              <svg viewBox="0 0 360 185" fill="none">
+                <path d="M24 30v125M96 30v125M168 30v125M240 30v125M312 30v125M24 155h312" stroke="var(--rule)" stroke-width="1"/>
+                <polyline points="24,132 68,118 112,84 152,96 198,52 246,74 288,108 336,92" stroke="var(--ink)" stroke-width="2" fill="none"/>
+                <polyline class="svg-flow-dash" points="24,146 78,136 126,110 176,118 222,82 270,98 336,120" stroke="var(--accent-text)" stroke-width="1.4" stroke-dasharray="4 3" fill="none"/>
+                <line x1="112" y1="84" x2="288" y2="108" stroke="#0057FF" stroke-width="1.6"/>
+                <rect class="svg-beacon" x="108" y="80" width="8" height="8" fill="#0057FF"/>
+                <rect x="194" y="48" width="8" height="8" fill="var(--ink)"/>
+                <rect class="svg-beacon" x="284" y="104" width="8" height="8" fill="#0057FF"/>
+                <text x="30" y="24" fill="var(--accent-text)" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700">TERRAIN · LOS · CUT/FILL · VIEWSHEED</text>
+              </svg>
             </div>
-            <div class="sim-legend"><span>0-10°</span><span>10-20°</span><span>20-30°</span><span>30-40°</span><span>&gt;40°</span></div>
+            <div class="diagram-foot">
+              <span>坡度: 0-10° / 10-20° / 20-30° / 30-40° / &gt;40°</span>
+            </div>
           </div>
+
           <div class="project-copy">
-            <div class="project-meta"><span>04</span><span>三维仿真 / 空间分析</span></div>
             <h3>三维地理环境仿真平台</h3>
-            <p class="project-summary">Cesium + 3D Tiles 的复杂地理环境仿真系统，覆盖环境、视景、气象与空间分析。</p>
+            <div class="project-tag-line">
+              <span>PROJECT 04</span>
+              <span>三维仿真 / 空间分析</span>
+            </div>
+            <p class="project-summary">Cesium + 3D Tiles 复杂地理环境仿真与空间分析系统。</p>
             <ul>
-              <li>负责 5 个子系统的前端架构与核心交互：地理环境、地理模型、三维视景、气象环境、空间分析。</li>
-              <li>实现地形查询、通视分析、坡度坡向、路径机动、天气与昼夜、弹坑与模型摆放等仿真能力。</li>
-              <li>完成可视域、阴影、填挖方、三维布尔、模型裁剪、倾斜摄影单体化 / 开挖 / 平整等三维分析工具。</li>
-              <li>统一渲染调度、相机距离分级加载与资源释放，兼顾大场景帧率与 WebGL 内存稳定性。</li>
+              <li>负责地理环境、地理模型、三维视景、气象环境、空间分析 5 大子系统核心前端架构。</li>
+              <li>实现地形查询、通视分析、坡度坡向、可视域、填挖方、三维布尔及倾斜摄影开挖/平整。</li>
+              <li>统一渲染调度、相机距离分级加载与资源释放，兼顾大场景帧率与 WebGL 内存稳定。</li>
             </ul>
-            <div class="project-metrics"><span>5 个仿真子系统</span><span>19k+ 行代码</span><span>47 个源文件</span></div>
-            <div class="stack"><span>Cesium</span><span>3D Tiles</span><span>KQGIS</span><span>Turf.js</span><span>proj4</span></div>
+            <div class="project-metrics">
+              <span>5 个仿真子系统</span>
+              <span>19k+ 行代码</span>
+              <span>47 个源文件</span>
+            </div>
+            <div class="stack-row"><span>Cesium</span><span>3D Tiles</span><span>KQGIS</span><span>Turf.js</span><span>proj4</span></div>
           </div>
         </article>
 
-        <article class="project-ai">
+        <!-- Project 5: AI Infrastructure -->
+        <article class="project-ai-band cw-card-hover" data-proj-cat="ai">
           <div class="project-ai-head">
-            <div class="project-meta"><span>05</span><span>AI Agent / 个人项目</span></div>
-            <h3>AI 基础设施<br />与 Agent 工作流</h3>
+            <div>
+              <h3>AI 基础设施与 Agent 工作流</h3>
+              <div class="project-tag-line project-tag-line--inline">
+                <span>PROJECT 05</span>
+                <span>AI AGENT / 个人项目</span>
+              </div>
+            </div>
             <p class="project-summary">把多家模型、工具与长任务串成可治理的 AI 研发基础设施。</p>
           </div>
-          <div class="project-ai-grid">
-            <div class="ai-project-point">
-              <span>01</span>
-              <h4>多模型网关</h4>
-              <p>统一上游渠道、密钥、额度、Token 与成本统计，提供服务可用性与账号健康度视图。</p>
+
+          <div class="project-ai-cols">
+            <div class="project-ai-cell">
+              <h4>01 / 多模型网关</h4>
+              <p>统一上游渠道、密钥、额度、Token 与成本统计，提供账号健康度视图。</p>
             </div>
-            <div class="ai-project-point">
-              <span>02</span>
-              <h4>Agent 工作流</h4>
-              <p>任务拆解、工具调用、进度持久化、断点续跑与结果验收，让长任务可以无人值守推进。</p>
+            <div class="project-ai-cell">
+              <h4>02 / Agent 工作流</h4>
+              <p>任务拆解、工具调用、进度持久化、断点续跑与结果验收机制。</p>
             </div>
-            <div class="ai-project-point">
-              <span>03</span>
-              <h4>研发闭环</h4>
-              <p>把 Claude Code、Cursor、MCP 工具接入计划、编码、校验与复盘流程，缩短从想法到交付的路径。</p>
+            <div class="project-ai-cell">
+              <h4>03 / 研发闭环</h4>
+              <p>把 Claude Code、Cursor、MCP 工具接入计划、编码、校验与复盘链路。</p>
             </div>
           </div>
-          <div class="stack project-ai-stack"><span>New API</span><span>CLIProxyAPI</span><span>MCP</span><span>Function Calling</span><span>Observability</span></div>
+
+          <div class="stack-row">
+            <span>New API</span><span>CLIProxyAPI</span><span>MCP</span><span>Function Calling</span><span>Observability</span>
+          </div>
         </article>
       </div>
     </section>
 
-    <section class="section contact reveal" id="contact">
-      <div class="contact-inner">
-        <p class="contact-kicker">Let’s build something useful</p>
-        <h2>聊地图，也聊 AI Agent。</h2>
-        <p>如果你正在做空间产品、三维可视化，或想把 AI 真正接进业务流程，欢迎交流。</p>
-        <p class="contact-note">本站不公开手机号与邮箱。如需联系，请前往我的主页。</p>
-        <a class="btn primary contact-btn magnetic" href="https://www.datelive.de5.net" target="_blank" rel="noopener noreferrer">
-          <span class="btn-label">
-            <span>前往我的主页</span>
-            <span aria-hidden="true">↗</span>
-          </span>
-          <i class="btn-shine"></i>
-        </a>
+    <section class="site-section reveal-block" id="contact" aria-labelledby="contact-heading">
+      <div class="contact-band">
+        <div class="contact-main cw-card-hover">
+          <h2 id="contact-heading">聊地图，也聊 AI Agent。</h2>
+          <p>如果你正在做空间产品、三维可视化，或想把 AI 真正接进业务流程，欢迎交流。</p>
+          <p class="contact-note">本站不公开手机号与邮箱。如需联系，请前往我的主页。</p>
+          <div class="contact-actions">
+            <a class="cw-btn cw-btn--primary" href="../index.html">
+              <span>返回工具控制台</span>
+              <svg class="cw-slash" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M3 13L13 3"/>
+              </svg>
+            </a>
+            <a class="cw-btn cw-btn--secondary" href="https://www.datelive.de5.net" target="_blank" rel="noopener noreferrer">
+              <span>访问 www.datelive.de5.net</span>
+              <svg class="cw-slash" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M3 13L13 3"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="contact-side cw-dots cw-card-hover">
+          <span class="contact-side-label">WWW.DATELIVE.DE5.NET / SITE</span>
+          <p>同一套坐标网格体系下的个人工具台与工程履历档案，全部纯静态无构建部署。</p>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer>
-    <span>© <span id="year"></span> 欧阳 · SchoolDay</span>
-    <span>WebGIS × AI Agent</span>
+  <footer class="cw-footer">
+    <div class="cw-footer-inner">
+      <div class="cw-footer-cell">
+        <span><strong>© <span id="year"></span> 欧阳 · 工作台</strong></span>
+        <span class="cw-footer-mono">WebGIS × AI Agent</span>
+      </div>
+      <div class="cw-footer-cell">
+        <span>所属公司</span>
+        <span class="cw-footer-mono">苍穹数码 · 2020.11 – NOW</span>
+      </div>
+      <div class="cw-footer-cell">
+        <span>主入口</span>
+        <span class="cw-footer-mono"><a href="../index.html" style="color: var(--accent-text); text-decoration: none;">← 返回主页</a></span>
+      </div>
+    </div>
   </footer>
 
-  <div class="map-chrome" aria-hidden="true">
-    <div class="scale-bar" id="scale-bar">
-      <span class="scale-label" id="scale-label">500 km</span>
-      <span class="scale-track"><i></i><i></i><i></i><i></i></span>
-    </div>
-    <div class="compass" id="compass">
-      <svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="24" cy="24" r="20" opacity=".45"/>
-        <path d="M24 6v4M24 38v4M6 24h4M38 24h4" opacity=".45"/>
-        <g class="compass-needle" id="compass-needle">
-          <path d="M24 12l4.5 12-4.5 4-4.5-4z" fill="currentColor" stroke="none"/>
-          <path d="M24 36l-2.2-6L24 26l2.2 4z" opacity=".4" fill="currentColor" stroke="none"/>
-        </g>
-        <text x="24" y="10.5" text-anchor="middle" font-size="7" fill="currentColor" stroke="none" font-family="monospace">N</text>
-      </svg>
-    </div>
-  </div>
-
-  <script type="module" src="./main.js?v=20261124"></script>
+  <script src="../assets/core.js?v=20261202b"></script>
+  <script src="./main.js?v=20261202b"></script>
 </body>
 </html>
